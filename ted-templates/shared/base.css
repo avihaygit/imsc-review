@@ -1,0 +1,75 @@
+/* Shared mechanics for the three template versions. Looks live in each version's theme.css */
+@font-face{font-family:'Heebo';src:url(fonts/heebo-hebrew-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Heebo';src:url(fonts/heebo-latin-wght-normal.woff2) format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:'Assistant';src:url(fonts/assistant-hebrew-wght-normal.woff2) format('woff2');font-weight:200 800;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Assistant';src:url(fonts/assistant-latin-wght-normal.woff2) format('woff2');font-weight:200 800;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:'Karantina';src:url(fonts/karantina-hebrew-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Karantina';src:url(fonts/karantina-latin-700-normal.woff2) format('woff2');font-weight:700;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Karantina';src:url(fonts/karantina-hebrew-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Karantina';src:url(fonts/karantina-latin-400-normal.woff2) format('woff2');font-weight:400;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Plex Mono';src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Plex Mono';src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2');font-weight:600}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--page,#000)}
+body{direction:rtl;-webkit-font-smoothing:antialiased;user-select:none;cursor:default}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;transform-origin:50% 50%;background:var(--bg);color:var(--ink)}
+.slide{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .5s var(--ease),visibility 0s .5s}
+.slide.active{visibility:visible;opacity:1;transition:opacity .5s var(--ease)}
+.static .slide{transition:none!important}
+img{display:block}
+.ph{position:absolute;inset:0;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;font:600 15px/1 'Plex Mono',monospace;letter-spacing:.14em;padding:8px 12px;opacity:.75;direction:ltr}
+
+/* steps: hidden until the click that reveals them */
+[data-step]{opacity:0;transition:opacity .6s var(--ease),transform .8s var(--ease)}
+[data-step].on{opacity:1}
+
+/* butterfly built from two wings */
+.bfly{position:relative;perspective:1400px;transform-style:preserve-3d}
+.bfly .w{position:absolute;inset:0;display:block;transform-style:preserve-3d}
+.bfly .w img{width:100%;height:100%;object-fit:contain}
+.bfly .w.l{clip-path:inset(0 50% 0 0);transform-origin:50% 50%}
+.bfly .w.r{clip-path:inset(0 0 0 50%);transform-origin:50% 50%}
+@keyframes flapL{0%,100%{transform:rotateY(0)}50%{transform:rotateY(62deg)}}
+@keyframes flapR{0%,100%{transform:rotateY(0)}50%{transform:rotateY(-62deg)}}
+@keyframes flapSoftL{0%,100%{transform:rotateY(0)}50%{transform:rotateY(38deg)}}
+@keyframes flapSoftR{0%,100%{transform:rotateY(0)}50%{transform:rotateY(-38deg)}}
+#hud .mark.flap .w.l{animation:flapSoftL .7s var(--ease) 1}
+#hud .mark.flap .w.r{animation:flapSoftR .7s var(--ease) 1}
+.static .bfly .w{animation:none!important}
+
+/* drawn lines */
+.draw{stroke-dasharray:var(--len,3000);stroke-dashoffset:var(--len,3000)}
+.active .draw{transition:stroke-dashoffset 1.8s var(--ease) var(--dd,.3s);stroke-dashoffset:0}
+.static .draw{stroke-dashoffset:0!important;transition:none!important}
+
+/* dot grid */
+.dots{display:grid;grid-template-columns:repeat(var(--cols,10),1fr);gap:var(--gap,18px)}
+.dots i{display:block;aspect-ratio:1;border-radius:50%;background:var(--dot);transform:scale(0);transition:transform .5s var(--ease),background .5s}
+.active .dots i{transform:scale(1);transition-delay:calc(var(--i)*8ms + .2s)}
+.active .dots.on i.lit,.active .dots:not([data-step]) i.lit{background:var(--dot-lit);transition-delay:calc(var(--i)*8ms + .2s),calc(.9s + var(--i)*14ms)}
+.static .dots i{transform:scale(1);transition:none!important}
+.static .dots i.lit{background:var(--dot-lit)}
+
+/* bars */
+.bars{display:flex;align-items:flex-end;gap:var(--bgap,40px)}
+.bars .b{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
+.bars .b .col{height:0;transition:height 1.2s var(--ease)}
+.active .bars .b .col{height:var(--h);transition-delay:calc(.35s + var(--i)*.12s)}
+.static .bars .b .col{height:var(--h);transition:none}
+
+/* generic entrance: each theme decides what .in looks like */
+.in{opacity:0}
+.active .in{opacity:1}
+.static .in{animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}
+
+/* the slide-number bar lives in the HUD */
+#hud{position:absolute;inset:0;pointer-events:none;z-index:50}
+#hud .mark{position:absolute}
+#stage.bare #hud .sec,#stage.bare #hud .count,#stage.bare #hud .bar,#stage.bare #hud .mark{opacity:0}
+#hud > *{transition:opacity .5s}
+
+/* chart callout: x is its left end (the svg inherits rtl) */
+.ct{text-anchor:end}
