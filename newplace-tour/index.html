@@ -38,13 +38,13 @@ nav button:focus-visible{outline:3px solid #e8742c;outline-offset:2px}
 nav button:disabled{opacity:.45}
 .sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
 </style>
-<div id="stage" dir="rtl"><div id="photos"></div><div id="hint" hidden></div>
-<div id="cap"><b id="capT"></b><span id="capD"></span><div id="dots"></div></div>
+<div id="stage" dir="rtl"><div id="photos" hidden></div><div id="hint" hidden></div>
+<div id="cap" hidden><b id="capT"></b><span id="capD"></span><div id="dots"></div></div>
 <div id="joyL" hidden>ג׳ויסטיק: קדימה, אחורה וסיבוב</div><div id="joy" hidden role="application" aria-label="ג׳ויסטיק להליכה ולסיבוב"><div id="knob"></div></div></div>
 <nav id="views" dir="rtl" aria-label="מצבים">
-<button type="button" id="mTour" aria-pressed="true">סיור בתמונות</button>
-<button type="button" id="play">השהיה</button><button type="button" id="prev">הקודם</button><button type="button" id="next">הבא</button>
-<span class="sep"></span><button type="button" id="mWalk" aria-pressed="false">הליכה חופשית במודל</button><button type="button" id="mTop" aria-pressed="false">מבט על</button></nav>
+<button type="button" id="mWalk" aria-pressed="true">הליכה חופשית במודל</button><button type="button" id="mTop" aria-pressed="false">מבט על</button>
+<span class="sep"></span><button type="button" id="mTour" aria-pressed="false">סיור בתמונות</button>
+<button type="button" id="play">השהיה</button><button type="button" id="prev">הקודם</button><button type="button" id="next">הבא</button></nav>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
@@ -225,7 +225,7 @@ function setMode(m){mode=m;['mTour','mWalk','mTop'].forEach(id=>$(id).setAttribu
   else hint.textContent='הג׳ויסטיק מזיז ומסובב. גוררים על המסך כדי להסתכל';
   hint.hidden=false};
  if(!R){hint.textContent='טוען את המודל…';hint.hidden=false;setTimeout(()=>document.fonts.load('800 100px Assistant').catch(()=>{}).finally(go),30)}else go()}
-$('mTour').onclick=()=>setMode('tour');$('mWalk').onclick=()=>setMode('walk');$('mTop').onclick=()=>setMode('top');
+$('mTour').onclick=()=>{if(mode!=='tour'){playing=!reduce;$('play').textContent=playing?'השהיה':'המשך'}setMode('tour')};$('mWalk').onclick=()=>setMode('walk');$('mTop').onclick=()=>setMode('top');
 function bindLook(){let drag=null;const el=R.domElement;
  el.addEventListener('pointerdown',e=>{if(mode!=='walk')return;drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)});
  el.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.005;pitch=Math.max(-1.1,Math.min(1.1,pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]});
@@ -246,7 +246,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
   pos.x+=Math.sin(yaw)*f*150*dt;pos.z+=Math.cos(yaw)*f*150*dt;pos.x=Math.max(30,Math.min(1470,pos.x));pos.z=Math.max(30,Math.min(1200,pos.z));
   cam.position.copy(pos);cam.lookAt(pos.x+Math.sin(yaw)*Math.cos(pitch)*100,pos.y+Math.sin(pitch)*100,pos.z+Math.cos(yaw)*Math.cos(pitch)*100)}
  if(mode==='top')ctl.update();R.render(scene,cam)}
-show(0);if(!playing)$('play').textContent='המשך';
+playing=false;$('play').textContent='המשך';setMode('walk');
 }
 </script>
 </html>
