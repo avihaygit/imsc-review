@@ -3,46 +3,48 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a model the team walks through
-   IDEA an architect's presentation model on a table, with view cards
-   PICTURE the live 3D model filling the screen
-   COLOUR white ground, navy ink #0b2959, IMSC teal #0a7d7d, orange accent #e8742c
+/* VOICE work: a walkthrough the team shares
+   IDEA a guided visit: photo stops first, then walk the model yourself
+   PICTURE the realistic image or the live model filling the whole screen
+   COLOUR navy #0b2959 overlays, IMSC teal #0a7d7d active, orange #e8742c progress
    TYPE Assistant 800 + Assistant
-   LAYOUT slim header with title, model fills the rest, view chips along the bottom; phone same, chips scroll sideways */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1420);--ink:light-dark(#0b2959,#e7eef8);--mut:light-dark(#4a5567,#a9b6c8);--chip:light-dark(#f1f5f9,#1a2433);--line:light-dark(#d5dde6,#2b3a4f);--acc:#0a7d7d}
+   LAYOUT full-screen stage, mode bar at the bottom; phone: same, image contained, bar scrolls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1420);--ink:light-dark(#0b2959,#e7eef8);--chip:light-dark(#f1f5f9,#1a2433);--line:light-dark(#d5dde6,#2b3a4f);--acc:#0a7d7d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,"Arial Hebrew",Arial,sans-serif;margin:0;display:flex;flex-direction:column;overflow:hidden}
-header{padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px));padding-top:calc(12px + env(safe-area-inset-top,0px));display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
-h1{font-size:clamp(22px,3vw,32px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
-header p{margin:0;color:var(--mut);font-size:14px}
-#stage{position:relative;flex:1;min-height:0;background:#e9eef2}
+#stage{position:relative;flex:1;min-height:0;background:#0f1622;overflow:hidden}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
-#load{position:absolute;inset:0;display:grid;place-items:center;color:#0b2959;font-weight:700}
-#hint{position:absolute;top:10px;inset-inline-start:12px;background:rgba(255,255,255,.88);color:#0b2959;font-size:13px;padding:5px 10px;border-radius:8px}
+#photos{position:absolute;inset:0}
+#photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;transform-origin:50% 50%}
+#photos img.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (max-aspect-ratio:1/1){#photos img{object-fit:contain}}
+@media (prefers-reduced-motion:reduce){#photos img.on{animation:none}#photos img{transition:none}}
+#hint{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:12px;background:rgba(255,255,255,.9);color:#0b2959;font-size:13px;padding:5px 10px;border-radius:8px}
+#cap{position:absolute;inset-inline:max(5vw,16px);bottom:14px;margin-inline:auto;max-width:560px;background:rgba(11,41,89,.9);color:#fff;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+#cap b{font-size:19px;font-weight:800}#cap span{font-size:15px;color:#d8e4f2}
+#dots{display:flex;gap:5px;margin-top:8px}#dots i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}#dots i.on{background:#e8742c}
+#joy{position:absolute;inset-inline-end:max(18px,env(safe-area-inset-right,0px));bottom:18px;width:128px;height:128px;border-radius:50%;background:rgba(11,41,89,.35);border:2px solid rgba(255,255,255,.75);touch-action:none;cursor:grab}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(11,41,89,.92);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#joyL{position:absolute;inset-inline-end:max(18px,env(safe-area-inset-right,0px));bottom:152px;width:128px;text-align:center;font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));scrollbar-width:thin}
 nav button{flex:none;font:700 15px Assistant,Arial,sans-serif;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;transition:transform .12s ease-out}
 nav button:active{transform:scale(.97)}
 nav button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 nav button:focus-visible{outline:3px solid #e8742c;outline-offset:2px}
-#cap{position:absolute;inset-inline:max(5vw,16px);bottom:14px;margin-inline:auto;max-width:560px;background:rgba(11,41,89,.9);color:#fff;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px}
-#cap b{font-size:19px;font-weight:800}#cap span{font-size:15px;color:#d8e4f2}
-#dots{display:flex;gap:5px;margin-top:8px}#dots i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}#dots i.on{background:#e8742c}
-#pad{position:absolute;inset-inline-end:14px;bottom:14px;display:flex;flex-direction:column;gap:8px}
-#pad button{width:56px;height:56px;border-radius:50%;border:0;background:rgba(11,41,89,.88);color:#fff;font-size:20px;touch-action:none;cursor:pointer}
 nav button:disabled{opacity:.45}
 .sep{flex:none;width:1px;background:var(--line);margin:4px 2px}
 </style>
-<header dir="rtl" lang="he"><h1>המקום החדש של IMSC</h1><p>סיור וירטואלי במודל בקנה מידה, לפי סידור גרסה 6. מודל סכמטי, לא צילום.</p></header>
-<div id="stage" dir="rtl"><div id="load">טוען את המודל…</div><div id="hint" hidden></div>
-<div id="cap" hidden><b id="capT"></b><span id="capD"></span><div id="dots"></div></div>
-<div id="pad" hidden><button type="button" data-m="f" aria-label="קדימה">▲</button><button type="button" data-m="b" aria-label="אחורה">▼</button></div></div>
+<div id="stage" dir="rtl"><div id="photos"></div><div id="hint" hidden></div>
+<div id="cap"><b id="capT"></b><span id="capD"></span><div id="dots"></div></div>
+<div id="joyL" hidden>ג׳ויסטיק: קדימה, אחורה וסיבוב</div><div id="joy" hidden role="application" aria-label="ג׳ויסטיק להליכה ולסיבוב"><div id="knob"></div></div></div>
 <nav id="views" dir="rtl" aria-label="מצבים">
-<button type="button" id="mTour" aria-pressed="true">סיור מודרך</button>
+<button type="button" id="mTour" aria-pressed="true">סיור בתמונות</button>
 <button type="button" id="play">השהיה</button><button type="button" id="prev">הקודם</button><button type="button" id="next">הבא</button>
-<span class="sep"></span><button type="button" id="mWalk" aria-pressed="false">הליכה חופשית</button><button type="button" id="mTop" aria-pressed="false">מבט על</button></nav>
+<span class="sep"></span><button type="button" id="mWalk" aria-pressed="false">הליכה חופשית במודל</button><button type="button" id="mTop" aria-pressed="false">מבט על</button></nav>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
@@ -174,80 +176,77 @@ return root}
 </script>
 <script>
 {
-const TOUR=[
- {p:[880,160,25],t:[560,110,800],n:'כניסה',d:'נכנסים מהמסדרון. משמאל הקבלה, מימין ההמתנה והמטבח, ובהמשך חלל התרגול.'},
- {p:[980,160,620],t:[600,110,250],n:'קבלה',d:'הדלפק הקיים נשאר. הלוח הצבעוני עומד מאחוריו כרקע.'},
- {p:[1050,160,345],t:[1460,100,100],n:'המתנה ומטבח',d:'כיסאות צמודים לקיר ולארון הלבן, בלי שולחן. המטבח הקיים נשאר.'},
- {p:[1080,165,560],t:[300,95,1000],n:'חלל תרגול',d:'מקבילים, מזרן, מיטת טיפול והליכון, לאורך חזית הזכוכית המעוגלת.'},
- {p:[420,160,640],t:[420,130,300],n:'הכניסה לטיפול 2',d:'הדלת בקיר הדרומי של החדר, מהחלל הפתוח ולא מאחורי הדלפק.'},
- {p:[420,160,450],t:[300,110,250],w:1},
- {p:[480,155,395],t:[90,85,215],n:'טיפול 2',d:'כ-10.5 מ"ר, עד קו הדלפק. מדבקת מט על הזכוכית.'},
- {p:[420,160,470],t:[620,130,900],w:1},
- {p:[620,160,960],t:[1100,95,1220],n:'עמדות עם וילון',d:'שתי עמדות טיפול לאורך החזית, מופרדות בווילון.'},
- {p:[1030,160,430],t:[1300,120,430],w:1},
- {p:[1140,155,410],t:[1450,90,820],n:'טיפול 1',d:'חדר הישיבות לשעבר, כ-19.5 מ"ר. קירות בלוקים ובאפלים שחורים.'},
- {p:[1060,160,430],t:[1000,130,900],w:1},
- {p:[1040,160,950],t:[1300,120,950],w:1},
- {p:[1140,155,930],t:[1460,90,1200],n:'חדר רופא',d:'חדר המנהל לשעבר, כ-12.8 מ"ר.'}];
-const stops=TOUR.map((s,i)=>s.n?i:-1).filter(i=>i>=0);
-const $=id=>document.getElementById(id),stage=$('stage'),hint=$('hint');
-THREE.ColorManagement.legacyMode=false;
-const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-stage.prepend(R.domElement);
-const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;
-const hemi=new THREE.HemisphereLight(0xffffff,0xc9c2b8,.3);scene.add(hemi);
-const sun=new THREE.DirectionalLight(0xfff3e0,1);sun.position.set(-1200,1500,2600);sun.target.position.set(750,0,650);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;
-Object.assign(sun.shadow.camera,{left:-1400,right:1400,top:1400,bottom:-1400,near:100,far:6000});scene.add(sun,sun.target);
-const pts=new THREE.Group();scene.add(pts);
-const cam=new THREE.PerspectiveCamera(72,1,5,20000);
-const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.enabled=false;
-let model=null,aerMode=-1;
+const PH=[
+ ['01','כניסה','נכנסים מהמסדרון. מימין דלפק הקבלה, וממול חלל התרגול מול חזית הזכוכית המעוגלת.'],
+ ['02','קבלה','הדלפק המחורץ הקיים, הלוח הצבעוני מאחוריו, ושלט IMSC על הקיר.'],
+ ['03','המתנה ומטבח','המטבח הקיים. כיסאות צמודים לקיר ולארון הלבן, בלי שולחן.'],
+ ['04','חלל תרגול','מקבילים, מזרן, מיטת טיפול והליכון, לאורך חזית הזכוכית.'],
+ ['05','לכיוון החדרים','מימין קירות הזכוכית של טיפול 1 וחדר הרופא, עם מדבקת מט.'],
+ ['07','טיפול 2','כ-10.5 מ"ר, עד קו הדלפק. הכניסה מהחלל הפתוח.'],
+ ['06','טיפול 1','חדר הישיבות לשעבר, כ-19.5 מ"ר. קירות בלוקים ובאפלים שחורים.'],
+ ['08','חדר רופא','חדר המנהל לשעבר, כ-12.8 מ"ר.']];
+const $=id=>document.getElementById(id),stage=$('stage'),hint=$('hint'),photos=$('photos');
+photos.innerHTML=PH.map(p=>`<img src="img/${p[0]}.jpg" alt="${p[1]}: ${p[2]}" decoding="async">`).join('');
+const imgs=[...photos.children];
+$('dots').innerHTML=PH.map(()=>'<i></i>').join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let mode='tour',cur=-1,playing=!reduce,timer=null;
+function show(i){cur=(i+PH.length)%PH.length;imgs.forEach((im,j)=>{im.classList.remove('on');if(j===cur){void im.offsetWidth;im.classList.add('on')}});
+ $('capT').textContent=PH[cur][1];$('capD').textContent=PH[cur][2];[...$('dots').children].forEach((d,j)=>d.className=j<=cur?'on':'');
+ clearTimeout(timer);if(playing&&mode==='tour')timer=setTimeout(()=>{if(cur<PH.length-1)show(cur+1);else{playing=false;$('play').textContent='מההתחלה'}},7000)}
+$('play').onclick=()=>{if(mode!=='tour')setMode('tour');playing=!playing;if(playing&&cur===PH.length-1){show(0)}else show(cur);$('play').textContent=playing?'השהיה':'המשך'};
+$('prev').onclick=()=>{if(mode!=='tour')setMode('tour');show(cur-1)};$('next').onclick=()=>{if(mode!=='tour')setMode('tour');show(cur+1)};
+addEventListener('keydown',e=>{if(mode!=='tour')return;if(e.key==='ArrowLeft')show(cur+1);if(e.key==='ArrowRight')show(cur-1)});
+// ---- 3D (built on first use)
+let R,scene,cam,ctl,hemi,sun,pts,model=null,aerMode=-1;
+function init3d(){if(R)return;THREE.ColorManagement.legacyMode=false;
+ R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ stage.insertBefore(R.domElement,photos);
+ scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+ hemi=new THREE.HemisphereLight(0xffffff,0xc9c2b8,.3);scene.add(hemi);
+ sun=new THREE.DirectionalLight(0xfff3e0,1);sun.position.set(-1200,1500,2600);sun.target.position.set(750,0,650);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0005;
+ Object.assign(sun.shadow.camera,{left:-1400,right:1400,top:1400,bottom:-1400,near:100,far:6000});scene.add(sun,sun.target);
+ pts=new THREE.Group();scene.add(pts);cam=new THREE.PerspectiveCamera(72,1,5,20000);
+ ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.enabled=false;
+ bindLook();new ResizeObserver(size).observe(stage);size();loop(performance.now())}
 function build(aer){if(aerMode===aer)return;aerMode=aer;if(model){scene.remove(model);model.traverse(m=>{if(m.geometry)m.geometry.dispose()})}
  model=buildN(THREE,{wallH:aer?150:300,ceiling:!aer});scene.add(model);
  scene.background=new THREE.Color(aer?'#eef1f4':'#dfe9ee');R.toneMappingExposure=aer?1:1.12;hemi.intensity=aer?.35:.3;sun.intensity=aer?.9:1;
  pts.clear();if(!aer)model.userData.lights.forEach(([x,z])=>{const l=new THREE.PointLight(0xfff6ea,.22,700,1.6);l.position.set(x,240,z);pts.add(l)})}
-const V3=a=>new THREE.Vector3(...a),ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
-let mode='tour',seg=0,u=1,playing=true,hold=0,yaw=0,pitch=0,move=0;
-const pos=new THREE.Vector3(),tgt=new THREE.Vector3();
-function caption(){const s=TOUR[seg];if(!s.n)return;$('capT').textContent=s.n;$('capD').textContent=s.d;
- $('dots').innerHTML=stops.map(i=>`<i class="${i<=seg?'on':''}"></i>`).join('')}
-function setMode(m){mode=m;['mTour','mWalk','mTop'].forEach(id=>$(id).setAttribute('aria-pressed',id==='m'+m[0].toUpperCase()+m.slice(1)));
- ['play','prev','next'].forEach(id=>$(id).disabled=m!=='tour');$('cap').hidden=m!=='tour';$('pad').hidden=m!=='walk';
- build(m==='top'?1:0);ctl.enabled=m==='top';cam.fov=m==='top'?30:72;cam.updateProjectionMatrix();
- if(m==='top'){cam.position.set(1950,1850,2050);ctl.target.set(760,0,620);ctl.minDistance=300;ctl.maxDistance=6000;ctl.maxPolarAngle=Math.PI*.48;ctl.update();hint.textContent='מבט על בלי תקרה: גוררים לסיבוב, גוללים או צובטים לזום';hint.hidden=false}
- else if(m==='walk'){const d=tgt.clone().sub(cam.position);yaw=Math.atan2(d.x,d.z);pitch=Math.asin(Math.max(-1,Math.min(1,d.y/d.length())));pos.copy(cam.position);pos.y=160;hint.textContent='גוררים כדי להסתכל, וזזים בחצים, במקשי W ו-S או בכפתורים';hint.hidden=false}
- else{hint.hidden=true;caption()}}
-function jump(i){seg=i;u=1;hold=0;const s=TOUR[i];cam.position.copy(V3(s.p));tgt.copy(V3(s.t));cam.lookAt(tgt);caption()}
-function step(d){let i=stops.indexOf(seg);if(i<0)i=stops.findIndex(x=>x>seg)-1;i=Math.max(0,Math.min(stops.length-1,i+d));
- if(mode!=='tour')setMode('tour');jump(stops[i])}
-$('mTour').onclick=()=>{setMode('tour');jump(seg&&TOUR[seg].n?seg:0)};$('mWalk').onclick=()=>setMode('walk');$('mTop').onclick=()=>setMode('top');
-$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'השהיה':'המשך';if(playing&&seg===TOUR.length-1&&u>=1)jump(0)};
-$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-// look by dragging (tour pauses, walk turns)
-let drag=null;R.domElement.addEventListener('pointerdown',e=>{if(mode==='top')return;drag=[e.clientX,e.clientY];R.domElement.setPointerCapture(e.pointerId);
- if(mode==='tour'){playing=false;$('play').textContent='המשך';setMode('walk')}});
-R.domElement.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.005;pitch=Math.max(-1.1,Math.min(1.1,pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]});
-R.domElement.addEventListener('pointerup',()=>drag=null);
+function size(){if(!R)return;const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const pos=new THREE.Vector3(900,160,40);let yaw=Math.atan2(560-880,800-25),pitch=-0.05,jx=0,jy=0;
+function setMode(m){mode=m;['mTour','mWalk','mTop'].forEach(id=>$(id).setAttribute('aria-pressed',id==={tour:'mTour',walk:'mWalk',top:'mTop'}[m]));
+ const t=m==='tour';photos.hidden=!t;$('cap').hidden=!t;$('joy').hidden=$('joyL').hidden=m!=='walk';
+ if(R)R.domElement.style.visibility=t?'hidden':'visible';
+ if(t){hint.hidden=true;show(cur<0?0:cur);return}
+ clearTimeout(timer);playing=false;$('play').textContent='המשך';
+ const go=()=>{init3d();build(m==='top'?1:0);ctl.enabled=m==='top';cam.fov=m==='top'?30:72;cam.updateProjectionMatrix();
+  if(m==='top'){cam.position.set(1950,1850,2050);ctl.target.set(760,0,620);ctl.minDistance=300;ctl.maxDistance=6000;ctl.maxPolarAngle=Math.PI*.48;ctl.update();hint.textContent='מבט על בלי תקרה: גוררים לסיבוב, גוללים או צובטים לזום'}
+  else hint.textContent='הג׳ויסטיק מזיז ומסובב. גוררים על המסך כדי להסתכל';
+  hint.hidden=false};
+ if(!R){hint.textContent='טוען את המודל…';hint.hidden=false;setTimeout(()=>document.fonts.load('800 100px Assistant').catch(()=>{}).finally(go),30)}else go()}
+$('mTour').onclick=()=>setMode('tour');$('mWalk').onclick=()=>setMode('walk');$('mTop').onclick=()=>setMode('top');
+function bindLook(){let drag=null;const el=R.domElement;
+ el.addEventListener('pointerdown',e=>{if(mode!=='walk')return;drag=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.005;pitch=Math.max(-1.1,Math.min(1.1,pitch+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]});
+ el.addEventListener('pointerup',()=>drag=null)}
+// joystick
+{const joy=$('joy'),knob=$('knob');let id=null;
+ const upd=e=>{const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,max=r.width/2-14;let dx=e.clientX-cx,dy=e.clientY-cy;const d=Math.hypot(dx,dy);if(d>max){dx*=max/d;dy*=max/d}
+  knob.style.transform=`translate(${dx}px,${dy}px)`;jx=dx/max;jy=dy/max};
+ joy.addEventListener('pointerdown',e=>{id=e.pointerId;joy.setPointerCapture(id);upd(e)});
+ joy.addEventListener('pointermove',e=>{if(e.pointerId===id)upd(e)});
+ const end=()=>{id=null;jx=jy=0;knob.style.transform=''};['pointerup','pointercancel','lostpointercapture'].forEach(t=>joy.addEventListener(t,end))}
 const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=1});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
-document.querySelectorAll('#pad button').forEach(b=>{const v=b.dataset.m==='f'?1:-1;b.addEventListener('pointerdown',e=>{e.preventDefault();move=v});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>move=0))});
-function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-const ro=new ResizeObserver(size);ro.observe(stage);size();
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.fonts.load('800 100px Assistant').catch(()=>{}).finally(()=>{build(0);jump(0);setMode('tour');if(reduce){playing=false;$('play').textContent='המשך'}
-$('load').remove();
-let last=performance.now();
-(function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
- if(mode==='tour'&&playing){
-  if(u>=1){hold+=dt;const s=TOUR[seg];if(hold>(s.n?4.5:0)&&seg<TOUR.length-1){seg++;u=0;hold=0}else if(seg===TOUR.length-1&&hold>4.5){playing=false;$('play').textContent='מההתחלה'}}
-  if(u<1){const a=TOUR[seg-1],b=TOUR[seg],len=V3(a.p).distanceTo(V3(b.p));u=Math.min(1,u+dt/Math.max(1.4,len/140));const k=ease(u);
-   cam.position.lerpVectors(V3(a.p),V3(b.p),k);tgt.lerpVectors(V3(a.t),V3(b.t),k);cam.lookAt(tgt);if(u>=1)caption()}}
- if(mode==='walk'){const f=(keys['w']||keys['arrowup']?1:0)-(keys['s']||keys['arrowdown']?1:0)+move;yaw+=((keys['a']||keys['arrowleft']?1:0)-(keys['d']||keys['arrowright']?1:0))*1.6*dt;
+let last=0;
+function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000||0);last=now;if(mode==='tour')return;
+ if(mode==='walk'){const dz=Math.abs(jy)<.12?0:jy,dx=Math.abs(jx)<.12?0:jx;
+  const f=(keys['w']||keys['arrowup']?1:0)-(keys['s']||keys['arrowdown']?1:0)-dz;
+  yaw+=(((keys['a']||keys['arrowleft'])?1:0)-((keys['d']||keys['arrowright'])?1:0)-dx)*1.6*dt;
   pos.x+=Math.sin(yaw)*f*150*dt;pos.z+=Math.cos(yaw)*f*150*dt;pos.x=Math.max(30,Math.min(1470,pos.x));pos.z=Math.max(30,Math.min(1200,pos.z));
-  cam.position.copy(pos);tgt.set(pos.x+Math.sin(yaw)*Math.cos(pitch)*100,pos.y+Math.sin(pitch)*100,pos.z+Math.cos(yaw)*Math.cos(pitch)*100);cam.lookAt(tgt)}
- if(mode==='top')ctl.update();
- R.render(scene,cam)})(last);
-});
+  cam.position.copy(pos);cam.lookAt(pos.x+Math.sin(yaw)*Math.cos(pitch)*100,pos.y+Math.sin(pitch)*100,pos.z+Math.cos(yaw)*Math.cos(pitch)*100)}
+ if(mode==='top')ctl.update();R.render(scene,cam)}
+show(0);if(!playing)$('play').textContent='המשך';
 }
 </script>
 </html>
