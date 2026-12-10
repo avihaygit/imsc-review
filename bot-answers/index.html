@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>IMSC · תשובות הבוט בווטסאפ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+<style>
+/* ===== Brand tokens: swap these per project (light first, then dark) ===== */
+:root{
+  --bg:#F3F0E8; --surface:#FFFFFF; --ink:#0A2350; --muted:#4F5E78; --line:#DCD6C8;
+  --accent:#06265A; --accent-ink:#F5F1E8; --hi:#0A7D7D; --hi-soft:#DDF1EF; --chg:#8A6614; --chg-soft:#F6ECD2;
+  --field:#FFFFFF; --ok:#1E7A52; --ok-soft:#DDF1E6; --warn:#A04C0C; --warn-soft:#FBE8D6; --shadow:0 12px 30px rgba(6,38,90,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#071A3A; --surface:#0E2750; --ink:#EEF2FA; --muted:#A8B7D0; --line:#23406E;
+    --accent:#12BCBC; --accent-ink:#06265A; --hi:#12BCBC; --hi-soft:#123E55; --chg:#E0BC6A; --chg-soft:#3A2F16;
+    --field:#0A2045; --ok:#5DD39E; --ok-soft:#173A2B; --warn:#F0A25E; --warn-soft:#432A12; --shadow:0 12px 30px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#071A3A; --surface:#0E2750; --ink:#EEF2FA; --muted:#A8B7D0; --line:#23406E;
+  --accent:#12BCBC; --accent-ink:#06265A; --hi:#12BCBC; --hi-soft:#123E55; --chg:#E0BC6A; --chg-soft:#3A2F16;
+  --field:#0A2045; --ok:#5DD39E; --ok-soft:#173A2B; --warn:#F0A25E; --warn-soft:#432A12; --shadow:0 12px 30px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Assistant","Arial Hebrew",Arial,sans-serif;font-size:17px;line-height:1.6}
+.wrap{direction:rtl;max-width:980px;margin:0 auto;padding-inline:16px;padding-block:0 96px}
+h1,h2{font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.5vw,2.6rem)} h2{font-size:1.45rem}
+p{margin:.5rem 0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;border-bottom:1px solid var(--line)}
+.top .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--hi);letter-spacing:.02em}
+.progress{font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:5px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--hi);transition:width .3s ease}
+.intro{padding-block:28px 12px;display:grid;gap:10px}
+.intro p{color:var(--muted);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.9rem;font-weight:600}
+.player{margin-top:14px;max-width:340px}
+.player video{display:block;width:100%;border-radius:14px;background:#000;box-shadow:var(--shadow)}
+.items{display:grid;gap:28px;margin-top:20px}
+.item{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.item.noimg{grid-template-columns:1fr}
+.shot img{display:block;width:100%;border-radius:12px;box-shadow:var(--shadow);max-width:100%}
+.meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{font-weight:800;color:var(--hi);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.sub{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.chg{display:inline-block;background:var(--chg-soft);color:var(--chg);font-size:.78rem;font-weight:800;padding:.05em .6em;border-radius:99px;vertical-align:middle}
+.changed{background:var(--chg-soft);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:.95rem}
+.label{font-size:.8rem;font-weight:800;letter-spacing:.06em;color:var(--muted);margin-top:14px}
+.quote{background:var(--hi-soft);border-radius:10px;padding:8px 12px;font-weight:700;margin-top:4px;white-space:pre-line}
+.body{margin-top:4px;white-space:pre-line}
+.jump{font:inherit;font-weight:700;font-size:.9rem;color:var(--hi);background:var(--hi-soft);border:0;border-radius:999px;padding:6px 14px;margin-top:10px;cursor:pointer;min-height:36px}
+.answer{margin-top:16px}
+.answer label{display:block;font-weight:800;margin-bottom:6px}
+textarea{width:100%;min-height:96px;resize:vertical;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;direction:rtl}
+textarea:focus,.jump:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+.status{font-size:.85rem;color:var(--muted);margin-top:4px;min-height:1.3em}
+.status.ok{color:var(--ok)} .status.warn{color:var(--warn)}
+.sec{margin-top:18px;color:var(--hi)}
+.edit{margin-top:8px}
+.general{margin-top:28px;background:var(--chg-soft);border-radius:18px;padding:18px}
+.send{margin-top:28px;padding-top:22px;border-top:2px solid var(--hi)}
+.send .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.send .hint{color:var(--muted);font-size:.95rem;flex:1 1 240px}
+button.primary{font:inherit;font-weight:800;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:12px 32px;cursor:pointer;min-height:44px}
+button.primary:disabled{opacity:.55;cursor:default}
+button.primary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sent{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:10px 14px;font-weight:700}
+@media (max-width:640px){ .item{grid-template-columns:1fr;padding:14px} .shot{max-width:280px;margin-inline:auto;width:100%} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="row"><span class="brand" id="brand"></span><span class="progress" id="progress"></span></div>
+    <div class="bar"><i id="barfill"></i></div>
+  </header>
+  <section class="intro">
+    <h1 id="h1"></h1>
+    <p id="intro"></p>
+    <div class="facts" id="facts"></div>
+    <div class="player" id="player" hidden></div>
+  </section>
+  <div class="items" id="items"></div>
+  <section class="general">
+    <h2>הערה כללית</h2>
+    <p id="general-hint"></p>
+    <div class="answer"><label for="a-general">ההערה שלי</label><textarea id="a-general" data-key="general" placeholder="כל מה שלא שייך לפריט אחד"></textarea><div class="status" id="st-general"></div></div>
+  </section>
+  <div class="send" id="sendwrap">
+    <div class="box"><div class="hint" id="sendhint"><label for="who" style="font-weight:700;display:block;margin-bottom:4px">השם שלכם <span style="font-weight:400;color:var(--muted)">(לא חובה)</span></label><input id="who" type="text" autocomplete="name" style="font:inherit;width:100%;max-width:280px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)"><div style="margin-top:6px">כשסיימתם, לחצו "שמור" וכל ההערות יישמרו. תיבה ריקה = מאושר.</div></div><button class="primary" id="sendbtn" type="button">שמור</button></div>
+  </div>
+</div>
+
+<script>
+/* ===================== CONFIG — the only part to edit per review ===================== */
+const CONFIG = {
+ "brand": "IMSC · תשובות הבוט בווטסאפ · סבב 1",
+ "h1": "תשובות הבוט לאישור: סבב 1",
+ "intro": "לכל שאלה של לקוח מופיעה התשובה שהבוט נותן היום (הבוט מנסח אותה במילים שלו, אבל זה התוכן). כדי לשנות תשובה, לחצו \"ערוך את התשובה\" והיא תועתק לתיבה, שם אפשר לתקן אותה. אפשר גם לכתוב בתיבה תשובה חדשה או הערה. תיבה ריקה = התשובה מאושרת. בסוף לחצו \"שמור\".",
+ "facts": [
+  "96 שאלות",
+  "9 נושאים",
+  "11 בלי תשובה מאושרת",
+  "1 עם תשובה חלקית"
+ ],
+ "video": null,
+ "generalHint": "שאלות שחסרות ברשימה, או הערה על כל התשובות יחד.",
+ "doc": "reviews/bot-answers-v1",
+ "ls": "imsc-bot-answers-v1",
+ "sendTitle": "תשובות הבוט, סבב 1:",
+ "itemWord": "שאלה",
+ "inbox": "https://script.google.com/macros/s/AKfycbzEj4lUky1em3ctwa-hol23Hfu5F5paCqut5pzeSTKYG4oaqZSQhPhb5EfFf9ZS16u11w/exec",
+ "project": "bot-answers",
+ "items": [
+  {
+   "k": "q01",
+   "n": "01",
+   "t": "מה זה ספסטיות?",
+   "quote": "ספסטיות היא מתח שרירים מוגבר שנובע מפגיעה במערכת העצבים המרכזית: אחרי שבץ, פגיעת ראש, פגיעה בחוט השדרה, טרשת נפוצה או שיתוק מוחין. היא מתבטאת בנוקשות, בהגבלה בטווח התנועה ובקושי בפעולות יום-יום כמו התלבשות, רחצה והליכה. הסבר מלא כאן: https://imsc.co.il/articles/what-is-spasticity",
+   "sec": "היכרות עם המרכז"
+  },
+  {
+   "k": "q02",
+   "n": "02",
+   "t": "מה אתם מציעים?",
+   "quote": "במרכז יש הזרקת בוטולינום טוקסין לטיפול בספסטיות, טיפולי ריפוי בעיסוק ופיזיותרפיה, התאמת סדים ואביזרי עזר, מעקב וניהול משאבת בקלופן, והדרכת בני משפחה לתרגול בבית. הכל תחת קורת גג אחת."
+  },
+  {
+   "k": "q03",
+   "n": "03",
+   "t": "במה אתם שונים מהקופה או ממקום אחר?",
+   "quote": "אצלנו הכל במקום אחד: רופא מומחה, הזרקה וטיפולי שיקום. במפגש ההערכה ד\"ר מנואל צווקר, מרפאה בעיסוק ופיזיותרפיסט בודקים יחד, וההחלטות על ההזרקה ועל השיקום מתקבלות יחד. ההזרקה היא חלק מתוכנית שיקום, והשיקום מתוזמן לתקופה שבה השפעת ההזרקה בשיאה. ההזרקות נעשות בהנחיית אולטרסאונד.",
+   "body": "הבוט לא מזלזל בקופה או במקומות אחרים."
+  },
+  {
+   "k": "q04",
+   "n": "04",
+   "t": "איך התהליך עובד?",
+   "quote": "שלושה שלבים: מפגש הערכה רב-צוותי, אחריו תוכנית טיפול אישית, ובסוף הערכה מסכמת שבודקת מה הושג ומה ההמשך. מה שנדרש מכם: הגעה עקבית ותרגול בבית."
+  },
+  {
+   "k": "q05",
+   "n": "05",
+   "t": "באילו מצבים אתם מטפלים?",
+   "quote": "הצוות מטפל בספסטיות אחרי שבץ, פגיעות ראש, פגיעות בחוט השדרה, טרשת נפוצה ושיתוק מוחין."
+  },
+  {
+   "k": "q06",
+   "n": "06",
+   "t": "יש לכם ניסיון עם CP?",
+   "quote": "כן, יש למרכז ניסיון רב עם שיתוק מוחין (CP). ד\"ר צווקר בעל ניסיון עשיר בטיפול בספסטיות במצבים שונים.",
+   "body": "בלי מספרים, כי לא נמסרו."
+  },
+  {
+   "k": "q07",
+   "n": "07",
+   "t": "מי הצוות?",
+   "quote": "ד\"ר מנואל צווקר, מנהל רפואי ורופא מומחה בשיקום ורפואה פיזיקלית. אביה גיטרמן, מנהלת השירותים הפרא-רפואיים ומרפאה בעיסוק. ד\"ר ענבל פארן, מנהלת תחום הפיזיותרפיה. עוד על הצוות: https://imsc.co.il/team"
+  },
+  {
+   "k": "q08",
+   "n": "08",
+   "t": "יש מטפל גבר?",
+   "quote": "כרגע אין מטפל גבר, רק מטפלות. יש במרכז מטופלים חרדים רבים, והמטפלות שומרות על צניעות ויודעות לעבוד עם האוכלוסייה. אם תרצו לברר עוד, אשמח לרשום את השאלה לצוות."
+  },
+  {
+   "k": "q09",
+   "n": "09",
+   "t": "עבר הרבה זמן מהאירוע. עדיין אפשר לעזור?",
+   "quote": "כן. גם בשלב הכרוני אפשר להשיג שיפור בטווחי תנועה, בכאב ובתפקוד. במפגש ההערכה תקבלו תשובה כנה לגבי המקרה שלכם, גם אם לא נראה פוטנציאל לשיפור נוסף."
+  },
+  {
+   "k": "q10",
+   "n": "10",
+   "t": "זה יעזור לי? כמה אחוזי הצלחה יש לכם?",
+   "quote": "אין אפשרות להבטיח תוצאה, ואין לי כאן נתונים של אחוזי הצלחה. בסוף מפגש ההערכה מקבלים תשובה כנה והמלצה ברורה לגבי המקרה שלכם.",
+   "body": "אחוזי הצלחה ומספרי מטופלים לא נמסרו לבוט."
+  },
+  {
+   "k": "q11",
+   "n": "11",
+   "t": "אפשר לדבר עם מטופל או לראות תוצאות?",
+   "quote": "כן. הצוות יכול לקשר אתכם לשיחה עם מטופל ותיק, וגם לשלוח סרטונים של לפני ואחרי. להוסיף את זה לבקשה לצוות?",
+   "body": "הבוט עצמו לא שולח סרטונים."
+  },
+  {
+   "k": "q12",
+   "n": "12",
+   "t": "מי מהשכונה מטופל אצלכם?",
+   "quote": "אין לי כאן מידע על מטופלים אחרים. על הצוות אפשר לקרוא כאן: https://imsc.co.il/team"
+  },
+  {
+   "k": "q13",
+   "n": "13",
+   "t": "אתם מטפלים גם בילדים?",
+   "quote": "אין לי כאן מידע על זה. אשמח לרשום את השאלה לצוות.",
+   "sub": "אין תשובה מאושרת"
+  },
+  {
+   "k": "q14",
+   "n": "14",
+   "t": "מה קורה בהערכה, וכמה זמן היא נמשכת?",
+   "quote": "מפגש ההערכה נמשך לפחות שעה. ד\"ר מנואל צווקר, מרפאה בעיסוק ופיזיותרפיסט בודקים יחד את המצב מקצה לקצה ומאבחנים את התפקוד הנוכחי.",
+   "sec": "מפגש ההערכה"
+  },
+  {
+   "k": "q15",
+   "n": "15",
+   "t": "מה מקבלים בסוף ההערכה?",
+   "quote": "תמונת מצב מלאה, הערכה של פוטנציאל השיקום ותוכנית טיפול מפורטת. הסיכום מגיע כתוב ומפורט, לצד תוכנית להמשך טיפול אצלנו במרכז."
+  },
+  {
+   "k": "q16",
+   "n": "16",
+   "t": "צריך הפניה?",
+   "quote": "אין צורך בהפניה. כדאי להביא תיעוד רפואי: סיכומי אשפוז ושיקום, רשימת תרופות (במיוחד תרופות לדילול דם), מידע על הזרקות קודמות, וסד אם יש."
+  },
+  {
+   "k": "q17",
+   "n": "17",
+   "t": "אפשר לשלוח מסמכים לפני ההערכה?",
+   "quote": "כן, שולחים את המסמכים לצוות מראש, לפני המפגש. את הדרך לשלוח מתאמים עם הצוות, לא כאן בצ'אט."
+  },
+  {
+   "k": "q18",
+   "n": "18",
+   "t": "אפשר לעשות את ההערכה בזום?",
+   "quote": "אין הערכה בזום. ההערכות פיזיות, כי הבדיקה פיזית. אפשר כמובן להביא מלווה."
+  },
+  {
+   "k": "q19",
+   "n": "19",
+   "t": "אפשר להביא מלווה?",
+   "quote": "כן, אפשר להביא מלווה."
+  },
+  {
+   "k": "q20",
+   "n": "20",
+   "t": "בן משפחה לא יכול להגיע (למשל, גר בחו\"ל)",
+   "quote": "בן משפחה שלא מגיע יכול להצטרף להערכה בטלפון."
+  },
+  {
+   "k": "q21",
+   "n": "21",
+   "t": "ההזרקה נעשית באותו יום של ההערכה?",
+   "quote": "זה תלוי במקרה."
+  },
+  {
+   "k": "q22",
+   "n": "22",
+   "t": "אפשר לדבר עם הרופא לפני ההערכה?",
+   "quote": "במפגש ההערכה עצמו בודקים ד\"ר מנואל צווקר, מרפאה בעיסוק ופיזיותרפיסט, ושם מדברים איתם על המקרה שלכם. אפשר לרשום בקשה לתור הקרוב ולציין שתרצו שיחה עם איש מקצוע. אין לי אפשרות להבטיח מי יתקשר."
+  },
+  {
+   "k": "q23",
+   "n": "23",
+   "t": "ההערכה מחייבת אותי להמשיך בטיפול?",
+   "quote": "בקשה למועד לא סוגרת כלום, כי המועד נקבע רק כשמאשרים אותו מול הצוות. בסוף ההערכה מקבלים המלצה ברורה.",
+   "sub": "אין תשובה מאושרת",
+   "body": "הכללים אוסרים על הבוט לכתוב \"ההערכה לא מחייבת\", כי זה לא נמסר."
+  },
+  {
+   "k": "q24",
+   "n": "24",
+   "t": "בודקים גם הליכה?",
+   "quote": "כן, בודקים הליכה במפגש ההערכה."
+  },
+  {
+   "k": "q25",
+   "n": "25",
+   "t": "איך קובעים תור להערכה?",
+   "quote": "אפשר לרשום כבר עכשיו בקשה לתור הקרוב. הצוות חוזר אליכם כדי לתאם, בכתב כאן או בטלפון, והתור נקבע כשתאשרו אותו מולם. לרשום בקשה?",
+   "sec": "תיאום תור"
+  },
+  {
+   "k": "q26",
+   "n": "26",
+   "t": "כמה מחכים לתור?",
+   "quote": "יש תורים שנפתחים כל שבוע. זמן ההמתנה הוא בדרך כלל תוך שבוע."
+  },
+  {
+   "k": "q27",
+   "n": "27",
+   "t": "יש תור ביום מסוים, בשישי או בערב?",
+   "quote": "יש תורים שנפתחים כל שבוע, והצוות מתאם את התור המדויק. אם יש ימים או שעות שלא מתאימים לכם, אשמח לרשום את זה בבקשה.",
+   "body": "הבוט לא מציין יום מסוים בשבוע, לפי בקשתכם."
+  },
+  {
+   "k": "q28",
+   "n": "28",
+   "t": "אפשר לסגור תור עכשיו?",
+   "quote": "אין לי גישה ליומן ואין לי אפשרות לסגור תור. אפשר לרשום בקשה לתור הקרוב, ואבקש שהצוות יחזור אליכם לתאם. התור נקבע כשתאשרו אותו מולם."
+  },
+  {
+   "k": "q29",
+   "n": "29",
+   "t": "מתי יחזרו אליי?",
+   "quote": "ביקשתי שהצוות יחזור אליכם. חוזרים בשעות הפעילות, ואין לי אפשרות להבטיח מתי בדיוק."
+  },
+  {
+   "k": "q30",
+   "n": "30",
+   "t": "מה שעות הפעילות?",
+   "quote": "ראשון עד חמישי 9:00–19:00, שישי 9:00–12:00."
+  },
+  {
+   "k": "q31",
+   "n": "31",
+   "t": "מה מספר הטלפון?",
+   "quote": "055-2690670"
+  },
+  {
+   "k": "q32",
+   "n": "32",
+   "t": "אני פונה בשם ההורה שלי",
+   "quote": "בסדר גמור, אפשר לרשום את הבקשה בשמכם. אם ההורה ירצה, אפשר גם לכתוב כאן בעצמו או לדבר עם הצוות."
+  },
+  {
+   "k": "q33",
+   "n": "33",
+   "t": "כמה עולה ההערכה?",
+   "quote": "מפגש ההערכה הרב-צוותי עולה 3,000 ש\"ח לפני מע\"מ.",
+   "sec": "מחירים, תשלום וביטוח"
+  },
+  {
+   "k": "q34",
+   "n": "34",
+   "t": "מחיר ההערכה מתקזז מהמשך הטיפול?",
+   "quote": "לא, מחיר ההערכה לא מתקזז מהמשך הטיפול."
+  },
+  {
+   "k": "q35",
+   "n": "35",
+   "t": "כמה עולה הזרקה?",
+   "quote": "הזרקה עולה בין 5,500 ל-9,500 ש\"ח כולל מע\"מ. המחיר תלוי בכמה חומר מזריקים, והאם מביאים את החומר מבית המרקחת אחרי אישור הקופה. כשמביאים את החומר, ההזרקה עולה 5,500 ש\"ח כולל מע\"מ."
+  },
+  {
+   "k": "q36",
+   "n": "36",
+   "t": "כמה עולה טיפול שיקום?",
+   "quote": "טיפול ריפוי בעיסוק או פיזיותרפיה עולה 500 ש\"ח לטיפול, כולל מע\"מ. המחיר הכולל תלוי בהיקף הטיפולים שיומלץ בהערכה."
+  },
+  {
+   "k": "q37",
+   "n": "37",
+   "t": "כמה עולה כל התהליך?",
+   "quote": "הערכה: 3,000 ש\"ח לפני מע\"מ. הזרקה: בין 5,500 ל-9,500 ש\"ח כולל מע\"מ. טיפול שיקום: 500 ש\"ח לטיפול כולל מע\"מ. את היקף הטיפולים ממליצים בהערכה, ולכן אין סכום כולל מראש.",
+   "body": "הבוט לא מחשב סכום כולל."
+  },
+  {
+   "k": "q38",
+   "n": "38",
+   "t": "כמה עולה ההערכה המסכמת?",
+   "quote": "אין לי כאן מידע על זה. אשמח לרשום את השאלה לצוות.",
+   "sub": "אין תשובה מאושרת"
+  },
+  {
+   "k": "q39",
+   "n": "39",
+   "t": "כמה עולה סד או אביזר עזר?",
+   "quote": "אין לי כאן מידע על זה. אשמח לרשום את השאלה לצוות.",
+   "sub": "אין תשובה מאושרת"
+  },
+  {
+   "k": "q40",
+   "n": "40",
+   "t": "כמה עולה מעקב משאבת בקלופן?",
+   "quote": "אין לי כאן מידע על זה. אשמח לרשום את השאלה לצוות.",
+   "sub": "אין תשובה מאושרת"
+  },
+  {
+   "k": "q41",
+   "n": "41",
+   "t": "יש הנחה?",
+   "quote": "אין לי כאן מידע על זה. אשמח לרשום את השאלה לצוות.",
+   "sub": "אין תשובה מאושרת",
+   "body": "היום הבוט לא אומר כלום על הנחות."
+  },
+  {
+   "k": "q42",
+   "n": "42",
+   "t": "אפשר לשלם בתשלומים?",
+   "quote": "כן, יש אפשרות לפריסה לתשלומים. את הפרטים נותן ראש הצוות, ואשמח להעביר את השאלה."
+  },
+  {
+   "k": "q43",
+   "n": "43",
+   "t": "כמה תשלומים אפשר?",
+   "quote": "את מספר התשלומים והתנאים נותן ראש הצוות. אשמח להעביר את השאלה.",
+   "sub": "אין תשובה מאושרת"
+  },
+  {
+   "k": "q44",
+   "n": "44",
+   "t": "יש הסדר עם קופת החולים?",
+   "quote": "אין למרכז הסדר עם קופות החולים."
+  },
+  {
+   "k": "q45",
+   "n": "45",
+   "t": "הביטוח מחזיר?",
+   "quote": "קיימת אפשרות להחזרים מביטוחים פרטיים, גם על התייעצות עם רופא וגם על טיפולי שיקום. כדאי לבדוק גם את הביטוח המשלים של הקופה (שב\"ן). לעיתים אפשר להגדיר את ההזרקה כ\"טיפול חליף ניתוח\". את גובה ההחזר בודקים מול הפוליסה."
+  },
+  {
+   "k": "q46",
+   "n": "46",
+   "t": "אפשר להביא את החומר להזרקה מהקופה?",
+   "quote": "כן, אפשר להביא את החומר מבית מרקחת אחרי אישור הקופה, ואז ההזרקה עולה 5,500 ש\"ח כולל מע\"מ."
+  },
+  {
+   "k": "q47",
+   "n": "47",
+   "t": "מקבלים קבלה ומסמכים לביטוח?",
+   "quote": "כן. מקבלים קבלה מפורטת להגשה לביטוח. המסמכים לביטוח: קבלה עם פרטי הרופא, סיכום רפואי, ומסמך לפני ההערכה."
+  },
+  {
+   "k": "q48",
+   "n": "48",
+   "t": "תעזרו לי למלא את טפסי הביטוח?",
+   "quote": "הצוות לא עוזר במילוי הטפסים, אבל המרכז נותן את כל המסמכים."
+  },
+  {
+   "k": "q49",
+   "n": "49",
+   "t": "יש דמי ביטול?",
+   "quote": "אין לי כאן מידע על זה. אשמח לרשום את השאלה לצוות.",
+   "sub": "אין תשובה מאושרת"
+  },
+  {
+   "k": "q50",
+   "n": "50",
+   "t": "איפה אתם נמצאים?",
+   "quote": "מפגשי ההערכה וההזרקות במגדלי ב.ס.ר 2, דוד בן גוריון 1, בני ברק. טיפולי ריפוי בעיסוק ופיזיותרפיה במרכז הספורט של אוניברסיטת תל אביב.",
+   "sec": "מקום והגעה"
+  },
+  {
+   "k": "q51",
+   "n": "51",
+   "t": "יש חניה?",
+   "quote": "בבניין ב.ס.ר יש חניה חינם. במרכז הספורט של אוניברסיטת תל אביב יש חניה נגישה."
+  },
+  {
+   "k": "q52",
+   "n": "52",
+   "t": "המקום נגיש לכיסא גלגלים?",
+   "quote": "המרכז פועל להנגשת המרחב למטופלים עם מוגבלות בניידות. את תנאי הנגישות המדויקים אפשר לברר מראש עם הצוות, ואשמח לרשום את השאלה.",
+   "sub": "תשובה חלקית",
+   "body": "אין פרטים מדויקים על כל אחד משני המקומות."
+  },
+  {
+   "k": "q53",
+   "n": "53",
+   "t": "יש הסעה?",
+   "quote": "אין הסעה מטעם המרכז."
+  },
+  {
+   "k": "q54",
+   "n": "54",
+   "t": "איך מגיעים בתחבורה ציבורית?",
+   "quote": "אין לי כאן מידע על זה. אשמח לרשום את השאלה לצוות.",
+   "sub": "אין תשובה מאושרת"
+  },
+  {
+   "k": "q55",
+   "n": "55",
+   "t": "אפשר לקבל טיפול בבית?",
+   "quote": "כרגע אין חלופה: טיפולי השיקום מתקיימים רק במרכז הספורט של אוניברסיטת תל אביב, לא בבית ולא בבני ברק."
+  },
+  {
+   "k": "q56",
+   "n": "56",
+   "t": "אפשר לעשות את השיקום קרוב לבית?",
+   "quote": "אפשר, אבל זה לא מומלץ. הגישה שלנו היא טיפול כולל תחת קורת גג אחת, וחלוקה בין מרכזים יכולה לפגוע בסנכרון, וכתוצאה מכך בתוצאה. ההחלטה כמובן שלכם."
+  },
+  {
+   "k": "q57",
+   "n": "57",
+   "t": "אני כבר בשיקום יום או בפיזיותרפיה בקופה",
+   "quote": "עדיף שהתוכנית אצלנו תהיה במקום הטיפול במסגרת האחרת, ולא במקביל, כדי לשמור על הסנכרון. את ההתאמה למצב שלכם עושים בהערכה."
+  },
+  {
+   "k": "q58",
+   "n": "58",
+   "t": "אנחנו גרים רחוק",
+   "quote": "המרכז נותן מענה למטופלים מכל הארץ. מפגש ההערכה בבני ברק, וטיפולי השיקום שאחריו במרכז הספורט של אוניברסיטת תל אביב."
+  },
+  {
+   "k": "q59",
+   "n": "59",
+   "t": "ההזרקה כואבת?",
+   "quote": "מדובר בהזרקות עדינות עם מחט דקה. רוב המטופלים מדווחים על אי-נוחות קצרה ולא על כאב משמעותי.",
+   "sec": "ההזרקה"
+  },
+  {
+   "k": "q60",
+   "n": "60",
+   "t": "מתי מרגישים שינוי, וכמה זמן זה מחזיק?",
+   "quote": "ההשפעה נבנית בהדרגה ומורגשת במלואה שבועיים עד שלושה אחרי ההזרקה, ומחזיקה כשלושה חודשים. לקראת סופם הנוקשות חוזרת בהדרגה."
+  },
+  {
+   "k": "q61",
+   "n": "61",
+   "t": "כל כמה זמן חוזרים על ההזרקה?",
+   "quote": "סבב נוסף נשקל לפי הצורך, אחרי שהשפעת ההזרקה הקודמת הסתיימה, ולא לפני שעברו שלושה חודשים."
+  },
+  {
+   "k": "q62",
+   "n": "62",
+   "t": "יש תופעות לוואי?",
+   "quote": "כמו בכל טיפול רפואי, ייתכנו תופעות לוואי: כאב או רגישות באזור ההזרקה, חולשה זמנית של השריר שהוזרק או של שריר סמוך, ולעיתים תחושה דמוית שפעת בימים הראשונים. הן חולפות בדרך כלל מעצמן."
+  },
+  {
+   "k": "q63",
+   "n": "63",
+   "t": "החומר נכנס לכל הגוף?",
+   "quote": "החומר פועל בעיקר בשריר שהוזרק ובסביבתו הקרובה. התפשטות של ההשפעה למקום רחוק נדירה, ולכן חשוב להכיר את סימני האזהרה ולפנות מיד לעזרה רפואית אם הם מופיעים."
+  },
+  {
+   "k": "q64",
+   "n": "64",
+   "t": "השריר ייחלש לתמיד?",
+   "quote": "לא, ההשפעה הפיכה: השריר חוזר בהדרגה למצבו אחרי שלושה עד ארבעה חודשים."
+  },
+  {
+   "k": "q65",
+   "n": "65",
+   "t": "איזה חומר מזריקים? בוטוקס? דיספורט?",
+   "quote": "מזריקים חומר בהתאם למצב הרפואי. התאמת החומר הנכון למצב היא המומחיות של ד\"ר צווקר.",
+   "body": "הבוט לא נוקב בשם תכשיר."
+  },
+  {
+   "k": "q66",
+   "n": "66",
+   "t": "מי מזריק, ואיך?",
+   "quote": "ההזרקות מבוצעות על ידי ד\"ר מנואל צווקר, בהנחיית אולטרסאונד ובמידת הצורך גם תחת גירוי חשמלי, כדי שהטיפול יהיה מדויק יותר וישפיע פחות על שרירים שנחוצים לכם."
+  },
+  {
+   "k": "q67",
+   "n": "67",
+   "t": "כבר קיבלתי הזרקה, וזה לא עזר",
+   "quote": "הזרקה לבד מפחיתה נוקשות לזמן מוגבל, ואז הכל חוזר. אצלנו ההזרקה היא חלק מתוכנית: מטרה תפקודית, הזרקה בהנחיית אולטרסאונד, ושיקום אינטנסיבי בתקופה שבה ההשפעה בשיאה. הזרקה קודמת שלא ברור מה השיגה היא בדיוק סיבה לבקש הערכה.",
+   "body": "הבוט לא פוסל את הטיפול הקודם או את מי שנתן אותו."
+  },
+  {
+   "k": "q68",
+   "n": "68",
+   "t": "אנחנו לא רוצים הזרקה",
+   "quote": "ההמלצה בסוף ההערכה יכולה להיות גם שיקום בלי הזרקה. אם ההזרקה מתאימה בכלל, נקבע רק בהערכה."
+  },
+  {
+   "k": "q69",
+   "n": "69",
+   "t": "מדללי דם, הריון או תרופות קבועות",
+   "quote": "זו שאלה רפואית אישית. מביאים למפגש רשימת תרופות, ובמיוחד תרופות לדילול דם, והרופא מתייחס לזה בהערכה.",
+   "sec": "שאלות רפואיות",
+   "body": "הבוט לא נותן שום הוראה על תרופות."
+  },
+  {
+   "k": "q70",
+   "n": "70",
+   "t": "אפשר להפסיק בקלופן אחרי ההזרקה?",
+   "quote": "לפעמים כן ולפעמים משלבים, וההחלטה היא של הרופא. לא מפסיקים בקלופן בבת אחת על דעת עצמכם, כי הפסקה פתאומית מסוכנת."
+  },
+  {
+   "k": "q71",
+   "n": "71",
+   "t": "יש לי משאבת בקלופן",
+   "quote": "המרכז מציע מעקב וניהול של משאבת בקלופן. אשמח לרשום בקשה שהצוות יחזור אליכם."
+  },
+  {
+   "k": "q72",
+   "n": "72",
+   "t": "זה מתאים לי? (עם תיאור של המצב)",
+   "quote": "את זה אפשר לדעת רק אחרי הערכה פרטנית. בסוף מפגש ההערכה מקבלים המלצה ברורה. לרשום בקשה לתור הקרוב?"
+  },
+  {
+   "k": "q73",
+   "n": "73",
+   "t": "מצב דחוף: קושי לנשום, נפילה קשה, חולשה פתאומית",
+   "quote": "אם זה קורה עכשיו, פנו מיד למד\"א 101 או לחדר המיון הקרוב. אעדכן את הצוות.",
+   "body": "במחשבות על פגיעה עצמית הבוט מוסיף גם את ער\"ן 1201."
+  },
+  {
+   "k": "q74",
+   "n": "74",
+   "t": "כמה טיפולים בשבוע?",
+   "quote": "היקף טיפולי השיקום נקבע אישית בהערכה, לפי המצב, המטרות והשלב. בתקופת השפעת ההזרקה מתחילים בדרך כלל בשלושה טיפולי ריפוי בעיסוק ופיזיותרפיה בשבוע.",
+   "sec": "שיקום, סדים ומעקב"
+  },
+  {
+   "k": "q75",
+   "n": "75",
+   "t": "כמה זמן נמשך השיקום?",
+   "quote": "הטיפול השיקומי מתחיל שבועיים עד שלושה אחרי ההזרקה ונמשך כשלושה חודשים. בסוף הסבב, אחרי שלושה עד ארבעה חודשים, יש הערכה רב-צוותית חוזרת."
+  },
+  {
+   "k": "q76",
+   "n": "76",
+   "t": "באילו שעות מתקיימים טיפולי השיקום?",
+   "quote": "טיפולי השיקום מתקיימים בבקרים ובאחר הצהריים. את השעה המדויקת מתאמים עם הצוות."
+  },
+  {
+   "k": "q77",
+   "n": "77",
+   "t": "יש טיפולי שיקום ביום שישי?",
+   "quote": "אין לי כאן מידע על זה. אשמח לרשום את השאלה לצוות.",
+   "sub": "אין תשובה מאושרת"
+  },
+  {
+   "k": "q78",
+   "n": "78",
+   "t": "מי איש הקשר שלי לאורך הטיפול?",
+   "quote": "לכל מטופל יש מטפלת אחראית לאורך הטיפול והמעקב."
+  },
+  {
+   "k": "q79",
+   "n": "79",
+   "t": "מה ההבדל בין ריפוי בעיסוק לפיזיותרפיה?",
+   "quote": "ריפוי בעיסוק מתמקד במה שצריך להצליח לעשות ביום-יום: לאכול, להתלבש, להתרחץ, לאחוז. פיזיותרפיה מתמקדת באיך הגוף נע: עמידה, שיווי משקל, הליכה, כוח וטווחי תנועה. אצלנו שני המקצועות עובדים כצוות אחד."
+  },
+  {
+   "k": "q80",
+   "n": "80",
+   "t": "אפשר שיקום בלי הזרקה?",
+   "quote": "בהחלט. יש מטופלים שההמלצה עבורם היא שיקום אינטנסיבי בלי הזרקה, והיא ניתנת אחרי מפגש ההערכה."
+  },
+  {
+   "k": "q81",
+   "n": "81",
+   "t": "מה נדרש ממני ומהמשפחה?",
+   "quote": "הגעה עקבית לטיפולים, תרגול בבית ושיתוף פעולה של המשפחה. בלי תרגול בין המפגשים התוצאות לא אותן תוצאות, וזה נכון לכל שיקום נוירולוגי."
+  },
+  {
+   "k": "q82",
+   "n": "82",
+   "t": "מדריכים גם את המשפחה?",
+   "quote": "כן, יש הדרכה לבני משפחה לתרגול בבית."
+  },
+  {
+   "k": "q83",
+   "n": "83",
+   "t": "הרופא שלי (נוירולוג, אורתופד) יקבל עדכון?",
+   "quote": "אתם מקבלים סיכום ומעבירים אותו לרופא שלכם.",
+   "body": "הבוט לא מבטיח שיחה ישירה בין הצוות לרופא."
+  },
+  {
+   "k": "q84",
+   "n": "84",
+   "t": "אתם עושים ניתוחים?",
+   "quote": "המרכז לא מבצע ניתוחים, אבל הצוות יודע להמליץ על מנתחים מתאימים.",
+   "body": "הבוט לא נותן שמות של מנתחים."
+  },
+  {
+   "k": "q85",
+   "n": "85",
+   "t": "הסד כואב? כמה זמן צריך ללבוש אותו?",
+   "quote": "סד מותאם היטב לא אמור לכאוב; תחושת מתיחה מתונה סבירה. זמן הלבישה נקבע אישית, מתחילים בהדרגה, ורוב לוחות הלבישה מתמקדים בשעות הערב והלילה."
+  },
+  {
+   "k": "q86",
+   "n": "86",
+   "t": "אפשר להתאים רק סד, בלי טיפול אצלכם?",
+   "quote": "ההתאמה נעשית בעקבות הערכה אצלנו, כי בלי לראות את המצב ואת המטרה אין דרך להתאים נכון."
+  },
+  {
+   "k": "q87",
+   "n": "87",
+   "t": "מה קורה אחרי שלושה חודשים?",
+   "quote": "בהערכה המסכמת בודקים מה הושג מול המטרות שהוגדרו, וממליצים על המשך במידת הצורך."
+  },
+  {
+   "k": "q88",
+   "n": "88",
+   "t": "אני רוצה לשנות או לבטל תור",
+   "quote": "אשמח להעביר את הבקשה לצוות. מה השם, כדי שיזהו את הפנייה?",
+   "sec": "מטופלים קיימים ושונות"
+  },
+  {
+   "k": "q89",
+   "n": "89",
+   "t": "מה הוזרק לי? מה יצא בבדיקה?",
+   "quote": "את פרטי הטיפול מוסר רק הצוות, ישירות. אשמח להעביר את הפנייה לצוות.",
+   "body": "הבוט לא מוסר שום פרט על מטופל, גם לא למי שאומר שהוא המטופל."
+  },
+  {
+   "k": "q90",
+   "n": "90",
+   "t": "צריך קבלה על תשלום שעשיתי",
+   "quote": "אשמח להעביר את הבקשה לצוות. מה השם, כדי שיזהו את הפנייה?"
+  },
+  {
+   "k": "q91",
+   "n": "91",
+   "t": "זה בוט?",
+   "quote": "כאן העוזר הדיגיטלי של IMSC, שעונה על שאלות כלליות על המרכז לפי המידע שבאתר. אפשר בכל שלב לבקש לדבר עם הצוות."
+  },
+  {
+   "k": "q92",
+   "n": "92",
+   "t": "שולחים הודעה קולית, תמונה או קובץ",
+   "quote": "אפשר לכתוב את השאלה בהודעה, כי כאן נקראות רק הודעות כתובות. אין צורך לשלוח כאן מסמכים רפואיים."
+  },
+  {
+   "k": "q93",
+   "n": "93",
+   "t": "מה תעשו עם הפרטים שלי?",
+   "quote": "כל הפרטים על איסוף המידע ושמירתו נמצאים במדיניות הפרטיות: https://imsc.co.il/privacy. כאן לא מבקשים פרטים רפואיים."
+  },
+  {
+   "k": "q94",
+   "n": "94",
+   "t": "הצוות מדבר רוסית, ערבית או אנגלית?",
+   "quote": "אין לי כאן מידע על השפות שהצוות מדבר. אשמח לרשום את השאלה לצוות.",
+   "sub": "אין תשובה מאושרת",
+   "body": "הבוט עצמו עונה בשפה שבה כתבו לו."
+  },
+  {
+   "k": "q95",
+   "n": "95",
+   "t": "יש קורסים לאנשי מקצוע?",
+   "quote": "יש הכשרות לצוותי רפואה ופרא-רפואה, כמו סדנת הזרקה בהנחיית אולטרסאונד וקורס לרופאים. כל הפרטים וההרשמה: https://imsc.co.il/training"
+  },
+  {
+   "k": "q96",
+   "n": "96",
+   "t": "פנייה של ספק, עיתונאי או מועמד לעבודה",
+   "quote": "תודה על הפנייה. העברתי אותה לצוות."
+  }
+ ]
+};
+/* ===================================================================================== */
+(function(){
+  document.documentElement.setAttribute('dir','rtl'); document.documentElement.setAttribute('lang','he');
+  const C=CONFIG, $=id=>document.getElementById(id);
+  $('brand').textContent=C.brand; $('h1').textContent=C.h1; $('intro').textContent=C.intro; $('general-hint').textContent=C.generalHint;
+  C.facts.forEach(f=>{ const s=document.createElement('span'); s.textContent=f; $('facts').appendChild(s); });
+  let vid=null;
+  if(C.video){ const p=$('player'); p.hidden=false; vid=document.createElement('video'); vid.src=C.video.src; if(C.video.poster) vid.poster=C.video.poster; vid.controls=true; vid.playsInline=true; vid.preload='metadata'; p.appendChild(vid); }
+  C.items.forEach(it=>{
+    if(it.sec){ const hs=document.createElement('h2'); hs.className='sec'; hs.textContent=it.sec; $('items').appendChild(hs); }
+    const el=document.createElement('article'); el.className='item'+(it.img?'':' noimg'); el.id='i-'+it.k;
+    el.innerHTML=(it.img?'<div class="shot"><img alt="" loading="lazy"></div>':'')+'<div><div class="meta"><span class="num"></span><h2></h2><span class="sub"></span></div><div class="changed" hidden></div><button class="jump" type="button" hidden>▶ לצפות מכאן</button><div class="label lq" hidden>התשובה היום</div><div class="quote" hidden></div><button class="jump edit" type="button" hidden>✎ ערוך את התשובה</button><div class="label lb" hidden>הערה פנימית</div><div class="body" hidden></div><div class="answer"><label></label><textarea placeholder="תשובה חדשה או הערה. ריק = התשובה מאושרת"></textarea><div class="status"></div></div></div>';
+    if(it.img){ const im=el.querySelector('img'); im.src=it.img; im.alt=C.itemWord+' '+it.n+': '+it.t; }
+    el.querySelector('.num').textContent=it.n||''; el.querySelector('h2').textContent=it.t; el.querySelector('.sub').textContent=it.sub||'';
+    if(it.ch){ const c=el.querySelector('.changed'); c.hidden=false; c.innerHTML='<span class="chg">שונה</span> '; c.appendChild(document.createTextNode(it.ch)); }
+    if(it.quote){ el.querySelector('.lq').hidden=false; const q=el.querySelector('.quote'); q.hidden=false; q.textContent=it.quote; }
+    if(it.body){ el.querySelector('.lb').hidden=false; const b=el.querySelector('.body'); b.hidden=false; b.textContent=it.body; }
+    if(vid && typeof it.at==='number'){ const j=el.querySelector('.jump'); j.hidden=false; j.addEventListener('click',()=>{ try{ vid.currentTime=it.at; const pr=vid.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){} vid.scrollIntoView({behavior:'smooth',block:'center'}); }); }
+    const ta=el.querySelector('textarea'); ta.id='a-'+it.k; ta.dataset.key=it.k;
+    const lab=el.querySelector('label'); lab.htmlFor=ta.id; lab.textContent='תשובה חדשה או הערה לשאלה '+(it.n||it.t);
+    if(it.quote){ const eb=el.querySelector('.edit'); eb.hidden=false; eb.addEventListener('click',()=>{ if(!ta.value.trim()) ta.value=it.quote; ta.focus(); ta.dispatchEvent(new Event('input')); }); }
+    el.querySelector('.status').id='st-'+it.k;
+    $('items').appendChild(el);
+  });
+
+  const ORDER=C.items.map(i=>i.k).concat(['general']);
+  const LABEL={}; C.items.forEach(i=>LABEL[i.k]=C.itemWord+' '+(i.n?i.n+' · ':'')+i.t); LABEL.general='הערה כללית';
+  const QUOTE={}; C.items.forEach(i=>QUOTE[i.k]=(i.quote||'').trim()); const changed=k=>{ const v=(areas[k].value||'').trim(); return v && v!==(QUOTE[k]||''); };
+  const areas={}; ORDER.forEach(k=>areas[k]=document.querySelector('textarea[data-key="'+k+'"]'));
+  let docRef=null, comments=null, state={answers:{}}; const timers={};
+  const lsLoad=()=>{ try{ const j=localStorage.getItem(C.ls); return j?JSON.parse(j):null; }catch(e){ return null; } };
+  const lsSave=()=>{ try{ localStorage.setItem(C.ls, JSON.stringify(state)); }catch(e){} };
+  function progress(){ const n=ORDER.filter(changed).length; $('progress').textContent=n+' מתוך '+ORDER.length+' תיבות עם שינוי'; $('barfill').style.width=(n/ORDER.length*100)+'%'; }
+  function fill(){ ORDER.forEach(k=>{ const v=state.answers[k]||''; if(areas[k].value!==v && document.activeElement!==areas[k]) areas[k].value=v; }); progress(); }
+  function setStatus(k,t,c){ const el=$('st-'+k); if(!el) return; el.textContent=t; el.className='status'+(c?' '+c:''); }
+  async function persist(k){
+    state.answers[k]=areas[k].value; state.updatedAt=new Date().toISOString(); lsSave();
+    if(!docRef){ setStatus(k,'נשמר במכשיר הזה','ok'); return; }
+    try{ await docRef.set({answers:state.answers, updatedAt:state.updatedAt, submittedAt:state.submittedAt||null}); setStatus(k,'נשמר','ok'); }
+    catch(e){ setStatus(k,'השמירה המשותפת לא הצליחה, נשמר בדפדפן הזה בלבד','warn'); }
+  }
+  ORDER.forEach(k=>areas[k].addEventListener('input',()=>{ progress(); setStatus(k,'שומר...'); clearTimeout(timers[k]); timers[k]=setTimeout(()=>persist(k),800); }));
+  const local=lsLoad(); if(local&&local.answers) state=local; fill();
+
+  function collect(){ const notes=[]; ORDER.forEach(k=>{ const v=(areas[k].value||'').trim(); if(changed(k)) notes.push({item:LABEL[k], note:v}); }); return notes; }
+  function compile(){ const who=($('who').value||'').trim(); const L=[C.sendTitle+(who?' ('+who+')':'')]; const n=collect();
+    n.forEach(x=>L.push('', '• '+x.item+':', x.note)); if(!n.length) L.push('', '(הכול מאושר, בלי הערות)'); return L.join('\n'); }
+  try{ const w=localStorage.getItem(C.ls+'-who'); if(w) $('who').value=w; }catch(e){}
+  $('who').addEventListener('input',()=>{ try{ localStorage.setItem(C.ls+'-who',$('who').value); }catch(e){} });
+  async function send(){
+    const b=$('sendbtn')||$('sendbtn2'); if(b){ b.disabled=true; b.textContent='שומר...'; }
+    ORDER.forEach(k=>{ state.answers[k]=areas[k].value; }); state.updatedAt=new Date().toISOString(); lsSave();
+    const who=($('who').value||'').trim();
+    const box=document.querySelector('#sendwrap .box');
+    let ok=false;
+    if(C.inbox){ try{ await fetch(C.inbox,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({project:C.project||'',round:C.doc,name:who||'ללא שם',notes:collect()})}); ok=true; }catch(e){} }
+    if(ok){ box.innerHTML='<div class="sent"></div><button class="primary" id="sendbtn2" type="button">שמור שוב</button>'; box.querySelector('.sent').textContent='נשמר'+(who?', תודה '+who:'')+'. אפשר להמשיך לערוך ולשמור שוב.'; $('sendbtn2').addEventListener('click',send); return; }
+    box.innerHTML='<div class="sent" style="background:var(--warn-soft);color:var(--warn)">השמירה לא הצליחה. העתיקו את הטקסט ושלחו אותו:</div><textarea id="fallbacktext" readonly></textarea><button class="primary" id="sendbtn2" type="button">נסו שוב</button>';
+    $('fallbacktext').value=compile(); $('sendbtn2').addEventListener('click',send);
+  }
+  $('sendbtn').addEventListener('click',send);
+})();
+</script>
+
+</body></html>
