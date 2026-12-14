@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>IMSC · וובינר נאמן · קונספט ד · עריכתי נועז</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+#stage{background:#fff;color:var(--navy);--anim:rise}
+@keyframes rise{from{opacity:1;clip-path:inset(100% 0 0 0);transform:translateY(60px)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+.panel{position:absolute;top:0;bottom:0;right:0;width:640px;background:var(--navy);--anim:wipe}
+@keyframes wipe{from{opacity:1;clip-path:inset(0 0 0 100%)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.bar{position:absolute;height:22px;background:var(--teal);--anim:barIn}
+@keyframes barIn{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+.kicker{font-weight:800;font-size:30px;letter-spacing:.25em;color:var(--teal)}
+.foot{color:var(--navy);right:960px}
+.s-title .logo{position:absolute;top:110px;right:110px;width:330px;z-index:2}
+.s-title .tblock{position:absolute;right:760px;left:120px;top:230px}
+.s-title .kicker{position:absolute;right:-650px;top:640px;color:#fff;font-size:54px;letter-spacing:.1em}
+.s-title h1{font-size:150px;font-weight:800;line-height:.98;letter-spacing:-.02em}
+.s-title .sub{font-size:40px;color:var(--slate);margin-top:80px;line-height:1.35}
+.s-title .partner{margin-top:26px;font-size:32px;font-weight:800;color:var(--teal)}
+.s-title .bar{right:760px;width:420px;top:170px;transform-origin:right}
+.s-brake .panel{width:760px}
+.s-brake .text{position:absolute;right:90px;top:200px;width:600px;color:#fff}
+.s-brake h2{font-size:104px;font-weight:800;line-height:1;margin-top:18px}
+.s-brake p{font-size:40px;line-height:1.45;color:#D6E2F2;margin-top:40px}
+.diagram{position:absolute;left:140px;top:150px;width:860px}
+.diagram .lbl text{font:800 30px Assistant;fill:var(--navy)}
+.diagram .lb{font-size:38px!important}.diagram .lm{font-size:38px!important}
+.brain,.brain-fold{fill:none;stroke:var(--navy);stroke-width:9;stroke-linecap:square}
+.nerve{fill:none;stroke:#E3E8F0;stroke-width:22}
+.nerve.sig{stroke:var(--teal);stroke-width:22;stroke-dasharray:60 40}
+.muscle{fill:var(--navy)}
+.diagram .lbl .lm{fill:#fff}
+.brake rect{fill:var(--teal);stroke:none}
+.brake text{font:800 36px Assistant;fill:var(--navy)}
+.slide.on .brake{animation:fadeIn .4s both 1.5s,blink 1.2s steps(2) 2.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.s-cycle .head{position:absolute;right:120px;top:120px}
+.s-cycle h2,.s-tip h2{font-size:110px;font-weight:800;line-height:1}
+.s-cycle .track{position:absolute;right:120px;left:120px;top:440px;display:grid;grid-template-columns:repeat(4,1fr)}
+.s-cycle .line{position:absolute;top:0;right:0;left:0;height:6px;background:var(--navy);transform-origin:right;--anim:barIn}
+.st{padding:40px 36px 0;border-left:2px solid #E3E8F0}
+.st:last-child{border-left:0}
+.st .dot{font:800 150px Assistant;line-height:1;color:transparent;-webkit-text-stroke:4px var(--teal)}
+.st .dot span::before{content:"0"}
+.st .when{font-size:40px;font-weight:800;margin-top:24px}
+.st .what{font-size:30px;color:var(--slate);margin-top:12px;line-height:1.4}
+.s-tip .panel{width:820px}
+.s-tip .tipno{position:absolute;right:90px;top:120px;width:640px;text-align:center;color:#fff}
+.s-tip .big{display:block;font-size:640px;font-weight:800;line-height:.95;color:var(--teal)}
+.s-tip .big::before{content:"0"}
+.s-tip .of{font-size:40px;font-weight:700;letter-spacing:.2em}
+.s-tip .tiptext{position:absolute;right:940px;left:120px;top:300px}
+.s-tip p{font-size:52px;line-height:1.4;color:var(--slate);margin-top:40px}
+.s-tip .bar{right:940px;width:300px;top:250px;transform-origin:right}
+</style></head>
+<body><div id="tag">קונספט ד · עריכתי נועז · חצים או לחיצה למעבר</div>
+<div id="stage">
+<section class="slide s-title">
+  <div class="panel in"></div><div class="bar in" style="--d:1.1s"></div>
+  <img class="logo in" style="--d:.1s" src="../shared/logo-white.png" alt="IMSC">
+  <div class="tblock">
+    <div class="kicker in" style="--d:.25s">וובינר</div>
+    <h1 class="in" style="--d:.4s">טיפול בספסטיות<br>לאחר אירוע מוחי</h1>
+    <p class="sub in" style="--d:.7s">וובינר הסברה למטופלים ולבני משפחה, בהנחיית צוות IMSC</p>
+    <div class="partner in" style="--d:.95s">בשיתוף עמותת נאמן</div>
+  </div>
+</section>
+<section class="slide s-brake">
+  <div class="panel in"></div>
+  <div class="text">
+    <div class="kicker in" style="--d:.1s">מה זו ספסטיות</div>
+    <h2 class="in" style="--d:.25s">הבלם שנחלש</h2>
+    <p class="in" style="--d:.5s">המוח מווסת את השרירים כמו בלם. אחרי אירוע מוחי הבלם נחלש, והשריר מגיב למתיחה בהתכווצות מוגזמת.</p>
+  </div>
+  <svg class="diagram" viewBox="0 0 820 760" aria-hidden="true">
+  <path class="brain draw" style="--d:.3s" d="M640 40 a95 95 0 1 0 0.1 0z"/>
+  <path class="nerve draw" style="--d:.8s" d="M640 230 V560 C640 640 520 660 380 660 H270"/>
+  <path class="nerve sig" d="M640 230 V560 C640 640 520 660 380 660 H270"/>
+  <ellipse class="muscle in" style="--d:1.4s" cx="160" cy="660" rx="115" ry="58"/>
+  <g class="brake in" style="--d:1.6s">
+    <rect x="590" y="360" width="100" height="44" rx="10"/>
+    <text x="565" y="393" text-anchor="start">הבלם</text>
+  </g>
+  <g class="lbl">
+    <text class="lb" x="640" y="148" text-anchor="middle">מוח</text>
+    <text x="675" y="520" text-anchor="end">חוט השדרה</text>
+    <text class="lm" x="160" y="671" text-anchor="middle">שריר</text>
+  </g>
+</svg>
+  <div class="foot"><span>IMSC · וובינר בשיתוף עמותת נאמן</span><span>7</span></div>
+</section>
+<section class="slide s-cycle">
+  
+  <div class="head">
+    <div class="kicker in" style="--d:.1s">אפשרויות הטיפול</div>
+    <h2 class="in" style="--d:.25s">איך בנוי סבב טיפול</h2>
+  </div>
+  <div class="track"><div class="line in" style="--d:.5s"></div><div class="st in" style="--d:0.70s"><div class="dot"><span>1</span></div><div class="when">לפני ההזרקה</div><div class="what">הערכה רב-צוותית, בחירת שרירים ומטרה מדידה</div></div><div class="st in" style="--d:0.95s"><div class="dot"><span>2</span></div><div class="when">שבועיים עד שלושה</div><div class="what">ההשפעה בשיאה, מתחילה התוכנית השיקומית</div></div><div class="st in" style="--d:1.20s"><div class="dot"><span>3</span></div><div class="when">החודשים הבאים</div><div class="what">תרגול, תרגול בית וסד שמחזיק את מה שהושג</div></div><div class="st in" style="--d:1.45s"><div class="dot"><span>4</span></div><div class="when">שלושה עד ארבעה חודשים</div><div class="what">הערכה מול המטרה והחלטה על המשך</div></div></div>
+  <div class="foot"><span>IMSC · וובינר בשיתוף עמותת נאמן</span><span>18</span></div>
+</section>
+<section class="slide s-tip">
+  <div class="panel in"></div><div class="bar in" style="--d:.9s"></div>
+  <div class="tipno in" style="--d:.15s"><span class="big">1</span><span class="of">מתוך 10</span></div>
+  <div class="tiptext">
+    <div class="kicker in" style="--d:.35s">טיפ למטופלים ולבני משפחה</div>
+    <h2 class="in" style="--d:.5s">הארכה כל יום</h2>
+    <p class="in" style="--d:.75s">לאט, באותה שעה, אחרי פעולה קבועה. למשל אחרי המקלחת.</p>
+  </div>
+  <div class="foot"><span>IMSC · וובינר בשיתוף עמותת נאמן</span><span>26</span></div>
+</section></div>
+<script src="../shared/deck.js"></script>
+</body></html>

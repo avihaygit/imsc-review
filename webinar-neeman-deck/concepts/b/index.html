@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>IMSC · וובינר נאמן · קונספט ב · לילה עמוק</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+#stage{background:radial-gradient(circle at 72% 28%,#0E3F82 0%,#06265A 38%,#020F27 100%);color:#EEF2FA;--anim:blurIn}
+@keyframes blurIn{from{opacity:0;filter:blur(14px);transform:scale(1.03)}to{opacity:1;filter:none;transform:none}}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.kicker{color:var(--teal);font-weight:700;font-size:32px;letter-spacing:.3em;text-shadow:0 0 24px rgba(18,188,188,.7)}
+.foot{color:#A8B7D0}
+.s-title .logo{position:absolute;top:96px;right:160px;width:280px}
+.s-title .tblock{position:absolute;right:160px;top:330px;width:1300px}
+.s-title h1{font-size:136px;font-weight:300;line-height:1.02;margin-top:22px}
+.s-title h1 br+*{}
+.s-title .sub{font-size:40px;color:#A8B7D0;margin-top:40px;font-weight:400}
+.s-title .partner{margin-top:50px;font-size:30px;font-weight:700;color:var(--teal);letter-spacing:.06em}
+.glow{position:absolute;left:180px;top:250px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(18,188,188,.45),rgba(18,188,188,0) 65%);animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.15);opacity:.6}}
+.s-brake .text{position:absolute;right:160px;top:230px;width:760px}
+.s-brake h2,.s-cycle h2,.s-tip h2{font-size:100px;font-weight:300;line-height:1.05;margin-top:16px}
+.s-brake p{font-size:42px;line-height:1.5;color:#C9D4EA;margin-top:36px}
+.diagram{position:absolute;left:110px;top:150px;width:860px}
+.diagram .lbl text{font:600 30px Assistant;fill:#A8B7D0}
+.diagram .lb,.diagram .lm{font-size:36px!important;fill:#EEF2FA!important}
+.brain,.brain-fold{fill:none;stroke:#EEF2FA;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.nerve{fill:none;stroke:rgba(255,255,255,.12);stroke-width:10;stroke-linecap:round}
+.nerve.sig{stroke:var(--teal);stroke-width:10;filter:drop-shadow(0 0 12px var(--teal))}
+.muscle{fill:rgba(18,188,188,.15);stroke:var(--teal);stroke-width:4;filter:drop-shadow(0 0 16px rgba(18,188,188,.6))}
+.brake rect{fill:rgba(216,177,90,.15);stroke:var(--gold);stroke-width:4}
+.brake text{font:700 32px Assistant;fill:var(--gold)}
+.slide.on .brake{animation:fadeIn .6s both 1.6s,flick 2s ease-in-out 2.4s infinite}
+@keyframes flick{50%{opacity:.25}}
+.s-cycle .head{position:absolute;right:160px;top:150px}
+.s-cycle .track{position:absolute;right:160px;left:160px;top:520px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.s-cycle .line{position:absolute;top:40px;right:40px;left:40px;height:2px;background:linear-gradient(90deg,rgba(18,188,188,.1),var(--teal),rgba(18,188,188,.1));--anim:fadeIn}
+.s-cycle .line::after{content:"";position:absolute;top:-5px;right:0;width:120px;height:12px;border-radius:6px;background:var(--teal);filter:blur(6px);animation:run 3s linear infinite}
+@keyframes run{from{right:0}to{right:calc(100% - 120px)}}
+.st .dot{width:82px;height:82px;border-radius:50%;background:#06265A;border:2px solid var(--teal);display:grid;place-items:center;font:600 36px Assistant;color:var(--teal);box-shadow:0 0 30px rgba(18,188,188,.5)}
+.st .when{font-size:36px;font-weight:700;margin-top:34px}
+.st .what{font-size:29px;color:#A8B7D0;margin-top:10px;line-height:1.45}
+.s-tip .tipno{position:absolute;left:220px;top:190px;text-align:center}
+.s-tip .big{display:block;font-size:520px;font-weight:200;line-height:.9;color:var(--teal);text-shadow:0 0 60px rgba(18,188,188,.6)}
+.s-tip .of{font-size:36px;color:#A8B7D0;letter-spacing:.2em}
+.s-tip .tiptext{position:absolute;right:160px;top:340px;width:900px}
+.s-tip p{font-size:50px;line-height:1.45;color:#C9D4EA;margin-top:30px}
+</style></head>
+<body><div id="tag">קונספט ב · לילה עמוק · חצים או לחיצה למעבר</div>
+<div id="stage"><canvas id="net"></canvas>
+<section class="slide s-title">
+  <div class="glow"></div>
+  <img class="logo in" style="--d:.1s" src="../shared/logo-white.png" alt="IMSC">
+  <div class="tblock">
+    <div class="kicker in" style="--d:.25s">וובינר</div>
+    <h1 class="in" style="--d:.4s">טיפול בספסטיות<br>לאחר אירוע מוחי</h1>
+    <p class="sub in" style="--d:.7s">וובינר הסברה למטופלים ולבני משפחה, בהנחיית צוות IMSC</p>
+    <div class="partner in" style="--d:.95s">בשיתוף עמותת נאמן</div>
+  </div>
+</section>
+<section class="slide s-brake">
+  
+  <div class="text">
+    <div class="kicker in" style="--d:.1s">מה זו ספסטיות</div>
+    <h2 class="in" style="--d:.25s">הבלם שנחלש</h2>
+    <p class="in" style="--d:.5s">המוח מווסת את השרירים כמו בלם. אחרי אירוע מוחי הבלם נחלש, והשריר מגיב למתיחה בהתכווצות מוגזמת.</p>
+  </div>
+  <svg class="diagram" viewBox="0 0 820 760" aria-hidden="true">
+  <path class="brain draw" style="--d:.3s" d="M640 40 a95 95 0 1 0 0.1 0z"/>
+  <path class="nerve draw" style="--d:.8s" d="M640 230 V560 C640 640 520 660 380 660 H270"/>
+  <path class="nerve sig" d="M640 230 V560 C640 640 520 660 380 660 H270"/>
+  <ellipse class="muscle in" style="--d:1.4s" cx="160" cy="660" rx="115" ry="58"/>
+  <g class="brake in" style="--d:1.6s">
+    <rect x="590" y="360" width="100" height="44" rx="10"/>
+    <text x="565" y="393" text-anchor="start">הבלם</text>
+  </g>
+  <g class="lbl">
+    <text class="lb" x="640" y="148" text-anchor="middle">מוח</text>
+    <text x="675" y="520" text-anchor="end">חוט השדרה</text>
+    <text class="lm" x="160" y="671" text-anchor="middle">שריר</text>
+  </g>
+</svg>
+  <div class="foot"><span>IMSC · וובינר בשיתוף עמותת נאמן</span><span>7</span></div>
+</section>
+<section class="slide s-cycle">
+  
+  <div class="head">
+    <div class="kicker in" style="--d:.1s">אפשרויות הטיפול</div>
+    <h2 class="in" style="--d:.25s">איך בנוי סבב טיפול</h2>
+  </div>
+  <div class="track"><div class="line in" style="--d:.5s"></div><div class="st in" style="--d:0.70s"><div class="dot"><span>1</span></div><div class="when">לפני ההזרקה</div><div class="what">הערכה רב-צוותית, בחירת שרירים ומטרה מדידה</div></div><div class="st in" style="--d:0.95s"><div class="dot"><span>2</span></div><div class="when">שבועיים עד שלושה</div><div class="what">ההשפעה בשיאה, מתחילה התוכנית השיקומית</div></div><div class="st in" style="--d:1.20s"><div class="dot"><span>3</span></div><div class="when">החודשים הבאים</div><div class="what">תרגול, תרגול בית וסד שמחזיק את מה שהושג</div></div><div class="st in" style="--d:1.45s"><div class="dot"><span>4</span></div><div class="when">שלושה עד ארבעה חודשים</div><div class="what">הערכה מול המטרה והחלטה על המשך</div></div></div>
+  <div class="foot"><span>IMSC · וובינר בשיתוף עמותת נאמן</span><span>18</span></div>
+</section>
+<section class="slide s-tip">
+  
+  <div class="tipno in" style="--d:.15s"><span class="big">1</span><span class="of">מתוך 10</span></div>
+  <div class="tiptext">
+    <div class="kicker in" style="--d:.35s">טיפ למטופלים ולבני משפחה</div>
+    <h2 class="in" style="--d:.5s">הארכה כל יום</h2>
+    <p class="in" style="--d:.75s">לאט, באותה שעה, אחרי פעולה קבועה. למשל אחרי המקלחת.</p>
+  </div>
+  <div class="foot"><span>IMSC · וובינר בשיתוף עמותת נאמן</span><span>26</span></div>
+</section></div>
+<script src="../shared/deck.js"></script><script>(()=>{const c=document.getElementById('net'),x=c.getContext('2d');c.width=1920;c.height=1080;
+const R=matchMedia('(prefers-reduced-motion: reduce)').matches;const P=[...Array(70)].map(()=>({x:Math.random()*1920,y:Math.random()*1080,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));
+function f(){x.clearRect(0,0,1920,1080);for(const p of P){if(!R){p.x+=p.vx;p.y+=p.vy;}if(p.x<0||p.x>1920)p.vx*=-1;if(p.y<0||p.y>1080)p.vy*=-1;x.fillStyle='rgba(18,188,188,.55)';x.beginPath();x.arc(p.x,p.y,2.2,0,7);x.fill();}
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<170){x.strokeStyle='rgba(120,200,230,'+(.16*(1-d/170))+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}
+if(!R)requestAnimationFrame(f);}f();})();</script>
+</body></html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>IMSC · וובינר נאמן · קונספט א · קליני ובהיר</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+#stage{background:#F7F9FB;color:var(--navy);--anim:fadeUp}
+#stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(6,38,90,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(6,38,90,.05) 1px,transparent 1px);background-size:80px 80px}
+.kicker{color:var(--teal);font-weight:800;font-size:34px;letter-spacing:.08em}
+.foot{color:var(--navy)}
+.s-title .logo{position:absolute;top:90px;right:160px;width:300px}
+.s-title .tblock{position:absolute;right:160px;top:300px;width:1050px}
+.s-title h1{font-size:128px;font-weight:800;line-height:1.02;margin-top:18px;letter-spacing:-.01em}
+.s-title .sub{font-size:42px;color:var(--slate);margin-top:36px;max-width:900px;line-height:1.35}
+.s-title .partner{display:inline-block;margin-top:44px;font-size:32px;font-weight:700;border:2px solid var(--teal);color:var(--navy);border-radius:999px;padding:8px 30px}
+.vmark{position:absolute;left:110px;top:140px;width:640px;height:800px}
+.vmark path{fill:none;stroke:var(--teal);stroke-width:70;stroke-linecap:round;stroke-linejoin:round}
+.vmark .thin{stroke:var(--navy);stroke-width:3;opacity:.25}
+.s-brake .text{position:absolute;right:160px;top:220px;width:760px}
+.s-brake h2,.s-cycle h2,.s-tip h2{font-size:96px;font-weight:800;line-height:1.05;margin-top:14px}
+.s-brake p{font-size:44px;line-height:1.45;color:var(--slate);margin-top:36px}
+.diagram{position:absolute;left:110px;top:150px;width:860px}
+.diagram .lbl text{font:700 30px Assistant;fill:var(--slate)}
+.diagram .lb,.diagram .lm{font-size:36px!important;fill:var(--navy)!important}
+.brain,.brain-fold{fill:none;stroke:var(--navy);stroke-width:6;stroke-linecap:round}
+.nerve{fill:none;stroke:rgba(6,38,90,.18);stroke-width:12;stroke-linecap:round}
+.nerve.sig{stroke:var(--teal);stroke-width:12}
+.muscle{fill:rgba(18,188,188,.18);stroke:var(--navy);stroke-width:5}
+.brake rect{fill:#fff;stroke:var(--gold);stroke-width:6}
+.brake text{font:800 34px Assistant;fill:#8A6614}
+.slide.on .brake{animation:fadeIn .6s both 1.6s,dim 2.4s ease-in-out 2.4s infinite alternate}
+@keyframes dim{to{opacity:.3}}
+.s-cycle .head{position:absolute;right:160px;top:150px}
+.s-cycle .track{position:absolute;right:160px;left:160px;top:520px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.s-cycle .line{position:absolute;top:46px;right:46px;left:46px;height:6px;background:var(--teal);transform-origin:right;--anim:grow}
+@keyframes grow{from{transform:scaleX(0);opacity:1}to{transform:scaleX(1);opacity:1}}
+.st{position:relative}
+.st .dot{width:98px;height:98px;border-radius:50%;background:#fff;border:6px solid var(--teal);display:grid;place-items:center;font:800 44px Assistant;color:var(--navy)}
+.st .when{font-size:38px;font-weight:800;margin-top:30px}
+.st .what{font-size:30px;color:var(--slate);margin-top:10px;line-height:1.4}
+.s-tip .tipno{position:absolute;left:180px;top:180px;text-align:center}
+.s-tip .big{display:block;font-size:560px;font-weight:800;line-height:.9;color:transparent;-webkit-text-stroke:8px var(--teal)}
+.s-tip .of{font-size:40px;font-weight:700;color:var(--slate)}
+.s-tip .tiptext{position:absolute;right:160px;top:330px;width:900px}
+.s-tip p{font-size:52px;line-height:1.4;color:var(--slate);margin-top:30px}
+</style></head>
+<body><div id="tag">קונספט א · קליני ובהיר · חצים או לחיצה למעבר</div>
+<div id="stage">
+<section class="slide s-title">
+  <svg class="vmark" viewBox="0 0 640 800" aria-hidden="true"><path class="thin draw" style="--d:.2s" d="M40 60 H600 M40 740 H600"/><path class="draw" style="--d:.5s" d="M120 330 L280 640 L540 120"/></svg>
+  <img class="logo in" style="--d:.1s" src="../shared/logo-navy.png" alt="IMSC">
+  <div class="tblock">
+    <div class="kicker in" style="--d:.25s">וובינר</div>
+    <h1 class="in" style="--d:.4s">טיפול בספסטיות<br>לאחר אירוע מוחי</h1>
+    <p class="sub in" style="--d:.7s">וובינר הסברה למטופלים ולבני משפחה, בהנחיית צוות IMSC</p>
+    <div class="partner in" style="--d:.95s">בשיתוף עמותת נאמן</div>
+  </div>
+</section>
+<section class="slide s-brake">
+  
+  <div class="text">
+    <div class="kicker in" style="--d:.1s">מה זו ספסטיות</div>
+    <h2 class="in" style="--d:.25s">הבלם שנחלש</h2>
+    <p class="in" style="--d:.5s">המוח מווסת את השרירים כמו בלם. אחרי אירוע מוחי הבלם נחלש, והשריר מגיב למתיחה בהתכווצות מוגזמת.</p>
+  </div>
+  <svg class="diagram" viewBox="0 0 820 760" aria-hidden="true">
+  <path class="brain draw" style="--d:.3s" d="M640 40 a95 95 0 1 0 0.1 0z"/>
+  <path class="nerve draw" style="--d:.8s" d="M640 230 V560 C640 640 520 660 380 660 H270"/>
+  <path class="nerve sig" d="M640 230 V560 C640 640 520 660 380 660 H270"/>
+  <ellipse class="muscle in" style="--d:1.4s" cx="160" cy="660" rx="115" ry="58"/>
+  <g class="brake in" style="--d:1.6s">
+    <rect x="590" y="360" width="100" height="44" rx="10"/>
+    <text x="565" y="393" text-anchor="start">הבלם</text>
+  </g>
+  <g class="lbl">
+    <text class="lb" x="640" y="148" text-anchor="middle">מוח</text>
+    <text x="675" y="520" text-anchor="end">חוט השדרה</text>
+    <text class="lm" x="160" y="671" text-anchor="middle">שריר</text>
+  </g>
+</svg>
+  <div class="foot"><span>IMSC · וובינר בשיתוף עמותת נאמן</span><span>7</span></div>
+</section>
+<section class="slide s-cycle">
+  
+  <div class="head">
+    <div class="kicker in" style="--d:.1s">אפשרויות הטיפול</div>
+    <h2 class="in" style="--d:.25s">איך בנוי סבב טיפול</h2>
+  </div>
+  <div class="track"><div class="line in" style="--d:.5s"></div><div class="st in" style="--d:0.70s"><div class="dot"><span>1</span></div><div class="when">לפני ההזרקה</div><div class="what">הערכה רב-צוותית, בחירת שרירים ומטרה מדידה</div></div><div class="st in" style="--d:0.95s"><div class="dot"><span>2</span></div><div class="when">שבועיים עד שלושה</div><div class="what">ההשפעה בשיאה, מתחילה התוכנית השיקומית</div></div><div class="st in" style="--d:1.20s"><div class="dot"><span>3</span></div><div class="when">החודשים הבאים</div><div class="what">תרגול, תרגול בית וסד שמחזיק את מה שהושג</div></div><div class="st in" style="--d:1.45s"><div class="dot"><span>4</span></div><div class="when">שלושה עד ארבעה חודשים</div><div class="what">הערכה מול המטרה והחלטה על המשך</div></div></div>
+  <div class="foot"><span>IMSC · וובינר בשיתוף עמותת נאמן</span><span>18</span></div>
+</section>
+<section class="slide s-tip">
+  
+  <div class="tipno in" style="--d:.15s"><span class="big">1</span><span class="of">מתוך 10</span></div>
+  <div class="tiptext">
+    <div class="kicker in" style="--d:.35s">טיפ למטופלים ולבני משפחה</div>
+    <h2 class="in" style="--d:.5s">הארכה כל יום</h2>
+    <p class="in" style="--d:.75s">לאט, באותה שעה, אחרי פעולה קבועה. למשל אחרי המקלחת.</p>
+  </div>
+  <div class="foot"><span>IMSC · וובינר בשיתוף עמותת נאמן</span><span>26</span></div>
+</section></div>
+<script src="../shared/deck.js"></script>
+</body></html>
