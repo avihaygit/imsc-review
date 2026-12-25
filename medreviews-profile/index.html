@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>IMSC · הפרופיל במדרוויוס</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+<style>
+/* ===== Brand tokens: swap these per project (light first, then dark) ===== */
+:root{
+  --bg:#F3F0E8; --surface:#FFFFFF; --ink:#0A2350; --muted:#4F5E78; --line:#DCD6C8;
+  --accent:#06265A; --accent-ink:#F5F1E8; --hi:#0A7D7D; --hi-soft:#DDF1EF; --chg:#8A6614; --chg-soft:#F6ECD2;
+  --field:#FFFFFF; --ok:#1E7A52; --ok-soft:#DDF1E6; --warn:#A04C0C; --warn-soft:#FBE8D6; --shadow:0 12px 30px rgba(6,38,90,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#071A3A; --surface:#0E2750; --ink:#EEF2FA; --muted:#A8B7D0; --line:#23406E;
+    --accent:#12BCBC; --accent-ink:#06265A; --hi:#12BCBC; --hi-soft:#123E55; --chg:#E0BC6A; --chg-soft:#3A2F16;
+    --field:#0A2045; --ok:#5DD39E; --ok-soft:#173A2B; --warn:#F0A25E; --warn-soft:#432A12; --shadow:0 12px 30px rgba(0,0,0,.35); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#071A3A; --surface:#0E2750; --ink:#EEF2FA; --muted:#A8B7D0; --line:#23406E;
+  --accent:#12BCBC; --accent-ink:#06265A; --hi:#12BCBC; --hi-soft:#123E55; --chg:#E0BC6A; --chg-soft:#3A2F16;
+  --field:#0A2045; --ok:#5DD39E; --ok-soft:#173A2B; --warn:#F0A25E; --warn-soft:#432A12; --shadow:0 12px 30px rgba(0,0,0,.35); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Assistant","Arial Hebrew",Arial,sans-serif;font-size:17px;line-height:1.6}
+.wrap{direction:rtl;max-width:980px;margin:0 auto;padding-inline:16px;padding-block:0 96px}
+h1,h2{font-weight:800;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,4.5vw,2.6rem)} h2{font-size:1.45rem}
+p{margin:.5rem 0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px 10px;border-bottom:1px solid var(--line)}
+.top .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--hi);}
+.progress{font-size:.92rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:5px;background:var(--line);border-radius:99px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--hi);transition:width .3s ease}
+.intro{padding-block:28px 12px;display:grid;gap:10px}
+.intro p{color:var(--muted);max-width:62ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.9rem;font-weight:600}
+.player{margin-top:14px;max-width:340px}
+.player video{display:block;width:100%;border-radius:14px;background:#000;box-shadow:var(--shadow)}
+.items{display:grid;gap:28px;margin-top:20px}
+.item{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:24px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.item.noimg{grid-template-columns:1fr}
+.shot img{display:block;width:100%;border-radius:12px;box-shadow:var(--shadow);max-width:100%}
+.meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.num{font-weight:800;color:var(--hi);font-size:1.5rem;font-variant-numeric:tabular-nums}
+.sub{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.chg{display:inline-block;background:var(--chg-soft);color:var(--chg);font-size:.78rem;font-weight:800;padding:.05em .6em;border-radius:99px;vertical-align:middle}
+.changed{background:var(--chg-soft);border-radius:10px;padding:8px 12px;margin-top:10px;font-size:.95rem}
+.label{font-size:.8rem;font-weight:800;color:var(--muted);margin-top:14px}
+.quote{background:var(--hi-soft);border-radius:10px;padding:8px 12px;font-weight:700;margin-top:4px;white-space:pre-line}
+.body{margin-top:4px;white-space:pre-line}
+.jump{font:inherit;font-weight:700;font-size:.9rem;color:var(--hi);background:var(--hi-soft);border:0;border-radius:999px;padding:6px 14px;margin-top:10px;cursor:pointer;min-height:36px}
+.answer{margin-top:16px}
+.answer label{display:block;font-weight:800;margin-bottom:6px}
+textarea{width:100%;min-height:96px;resize:vertical;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;direction:rtl}
+textarea:focus,.jump:focus-visible{outline:2px solid var(--hi);outline-offset:1px}
+.status{font-size:.85rem;color:var(--muted);margin-top:4px;min-height:1.3em}
+.status.ok{color:var(--ok)} .status.warn{color:var(--warn)}
+.general{margin-top:28px;background:var(--chg-soft);border-radius:18px;padding:18px}
+.send{margin-top:28px;padding-top:22px;border-top:2px solid var(--hi)}
+.send .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.send .hint{color:var(--muted);font-size:.95rem;flex:1 1 240px}
+button.primary{font:inherit;font-weight:800;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:12px 32px;cursor:pointer;min-height:44px}
+button.primary:disabled{opacity:.55;cursor:default}
+button.primary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sent{background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:10px 14px;font-weight:700}
+@media (max-width:640px){ .item{grid-template-columns:1fr;padding:14px} .shot{max-width:280px;margin-inline:auto;width:100%} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.sec{margin-top:20px;color:var(--hi);scroll-margin-top:150px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding-block:10px 2px;scrollbar-width:thin}
+.nav a{flex:none;font-size:.92rem;font-weight:700;color:var(--hi);background:var(--hi-soft);border-radius:999px;padding:6px 14px;text-decoration:none;min-height:36px}
+.nav a:focus-visible{outline:2px solid var(--ink)}
+.item{display:block;scroll-margin-top:150px}
+.item h3{margin:0;font-size:1.25rem;font-weight:800;line-height:1.25}
+.item.edited{border-color:var(--hi);box-shadow:0 0 0 1px var(--hi)}
+.tag{background:var(--warn-soft);color:var(--warn);font-size:.86rem;font-weight:700;padding:2px 10px;border-radius:99px}
+.done{background:var(--hi-soft);color:var(--hi);font-size:.86rem;font-weight:700;padding:2px 10px;border-radius:99px}
+.done[hidden]{display:none}
+.why{color:var(--muted);margin:8px 0 0;max-width:70ch}
+.cols{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px;margin-top:14px}
+.cols .label,.cols label{display:block;font-size:.95rem;font-weight:800;color:var(--ink);margin:0 0 6px}
+.now{background:var(--bg);border-radius:10px;padding:10px 12px;white-space:pre-line;color:var(--muted);overflow-wrap:anywhere}
+.hint2{font-size:.88rem;color:var(--muted);margin:0 0 6px}
+.new{min-height:52px;overflow:hidden}
+.note{margin-top:12px}
+.note label{display:block;font-size:.95rem;font-weight:800;margin-bottom:6px}
+.note textarea{min-height:48px;overflow:hidden}
+.foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-height:40px;margin-top:4px}
+.reset{font:inherit;font-weight:700;font-size:.92rem;color:var(--hi);background:transparent;border:1px solid var(--hi);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.reset[hidden]{display:none}
+.reset:focus-visible{outline:2px solid var(--ink)}
+.rest{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
+.rest h3{margin:14px 0 2px;font-size:1.05rem}
+#fallbacktext{min-height:200px}
+@media (max-width:640px){.cols{grid-template-columns:1fr}.item{padding:14px}}
+</style></head><body>
+<div class="wrap">
+  <header class="top">
+    <div class="row"><span class="brand">IMSC · הפרופיל במדרוויוס · סבב 1</span><span class="progress" id="progress" aria-live="polite"></span></div>
+    <div class="bar"><i id="barfill"></i></div>
+    <nav class="nav" id="nav" aria-label="חלקי הטופס"></nav>
+  </header>
+  <section class="intro">
+    <h1>הפרופיל במדרוויוס: הנוסחים לעריכה</h1>
+    <p>בכל שדה מופיע מה שכתוב היום בפרופיל, ולידו הנוסח המוצע בתיבה שאפשר לערוך. שנו ישר בתיבה את מה שצריך, ומה שלא נגעתם בו נשאר לפי ההצעה. בסוף לחצו "שמור".</p>
+    <div class="facts"><span>35 שדות, לפי סדר הטופס</span><span>10 מחכים לאישור</span><span>עוד לא עודכן כלום בפרופיל</span></div>
+  </section>
+  <main class="items" id="items"></main>
+  <section class="rest"><h2>שדות בלי שינוי</h2><div id="rest"></div></section>
+  <section class="general">
+    <h2>הערה כללית</h2>
+    <div class="answer"><label for="a-general">כל מה שלא שייך לשדה אחד, גם על שדות שנשארים בלי שינוי</label><textarea id="a-general"></textarea><div class="status" id="st-general" aria-live="polite"></div></div>
+  </section>
+  <div class="send" id="sendwrap">
+    <div class="box"><div class="hint"><label for="who" style="font-weight:700;display:block;margin-bottom:4px">השם שלכם <span style="font-weight:400">(לא חובה)</span></label><input id="who" type="text" autocomplete="name" style="font:inherit;width:100%;max-width:280px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink)"><div style="margin-top:6px">השינויים נשמרים במכשיר הזה תוך כדי כתיבה. כדי שהם יגיעו אליי, צריך ללחוץ "שמור".</div></div><button class="primary" id="sendbtn" type="button">שמור</button></div>
+    <div id="result" role="status" style="margin-top:12px"></div>
+  </div>
+</div>
+<script>
+const CONFIG = {
+ "inbox": "https://script.google.com/macros/s/AKfycbzEj4lUky1em3ctwa-hol23Hfu5F5paCqut5pzeSTKYG4oaqZSQhPhb5EfFf9ZS16u11w/exec",
+ "project": "medreviews-profile",
+ "doc": "reviews/medreviews-profile-v1",
+ "ls": "imsc-medreviews-profile-v1",
+ "sendTitle": "הפרופיל במדרוויוס, סבב 1:",
+ "itemWord": "שדה",
+ "secs": [
+  "פרטים ראשיים",
+  "ביטוחים ושפות",
+  "ניסיון והכשרות",
+  "סוגי טיפולים",
+  "מחלות",
+  "צוות ותחומים",
+  "מרפאות",
+  "מאמרים",
+  "וידאו"
+ ],
+ "items": [
+  {
+   "k": "f01",
+   "n": "01",
+   "sec": "פרטים ראשיים",
+   "t": "מספר רישיון",
+   "now": "ריק",
+   "new": "",
+   "why": "שדה חובה בטופס. ההצעה היא הרישיון של ד״ר צווקר, ורק אחרי שיסכים שיופיע בפרופיל של המרכז. המספר עצמו לא מופיע בדף הזה.",
+   "wait": "ד״ר צווקר (הסכמה)",
+   "hint": "",
+   "lock": true
+  },
+  {
+   "k": "f02",
+   "n": "02",
+   "sec": "פרטים ראשיים",
+   "t": "תיאור כללי",
+   "now": "המרכז הישראלי הרב-תחומי לטיפול בספסטיות (IMSC) מתמחה בטיפול בהפרעות תנועה ספסטיות הנובעות ממתח שרירים מוגבר לאחר אירוע מוחי, פגיעת ראש, פגיעה בחוט השדרה, טרשת נפוצה או שיתוק מוחין. תחת קורת גג אחת פועל צוות רב-מקצועי המובל על ידי ד\"ר מנואל צווקר, מומחה בשיקום ורפואה פיזיקלית, לצד ד״ר ענבל פארן מהתחום הפיזיותרפי ואביה גיטרמן, מרפאה בעיסוק המתמחה בשיקום נוירולוגי. יחד הם מלווים את המטופל בשלושה שלבים ברורים: הערכה רב-צוותית, בניית תכנית טיפול אישית והערכה מסכמת למדידת הישגים ולהמשך מעקב.",
+   "new": "המרכז הישראלי הרב-תחומי לטיפול בספסטיות (IMSC) הוא מרפאה פרטית למבוגרים עם ספסטיות: מתח שרירים מוגבר שמופיע אחרי אירוע מוחי (שבץ), פגיעת ראש או פגיעה בחוט השדרה, וגם בטרשת נפוצה ובשיתוק מוחין.\n\nפונים אלינו אנשים עם יד קפוצה שקשה לפתוח, מרפק שנשאר כפוף או ספסטיות ברגליים שמקשה על העמידה וההליכה. אין צורך בהפניה.\n\nבפגישה הראשונה בודקים אתכם יחד רופא שיקום, מרפאה בעיסוק ופיזיותרפיסט, ובסופה מקבלים תוכנית אישית. היא יכולה לכלול הזרקת בוטולינום טוקסין (בוטוקס) בהנחיית אולטרסאונד, ריפוי בעיסוק, פיזיותרפיה והתאמת סד ואביזרי עזר, ויש גם תוכניות שיקום בלי הזרקה. בני המשפחה לומדים איך לתרגל בבית, ובסיום הצוות בודק מה השתנה ביחס למטרות שנקבעו.\n\nאת הצוות מובילים ד״ר מנואל צווקר, מומחה בשיקום ורפואה פיזיקלית, אביה גיטרמן, מרפאה בעיסוק, וד״ר ענבל פארן, פיזיותרפיסטית.\n\nההערכה וההזרקות מתקיימות בבני ברק, וטיפולי הריפוי בעיסוק והפיזיותרפיה במרכז הספורט של אוניברסיטת תל אביב.",
+   "why": "נוספו המילים שאנשים מחפשים: שבץ, יד קפוצה, ספסטיות ברגליים, הזרקה וסד. ירד ״תחת קורת גג אחת״, כי הטיפולים ניתנים בשני מקומות.",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f03",
+   "n": "03",
+   "sec": "פרטים ראשיים",
+   "t": "תיאור קצר לכותרת",
+   "now": "מרפאה פרטית לטיפול בהפרעת תנועה ספסטית",
+   "new": "מרפאה פרטית לטיפול בספסטיות אחרי אירוע מוחי, פגיעת ראש ובטרשת נפוצה",
+   "why": "השורה שמופיעה מתחת לשם וברשימת המטפלים.",
+   "wait": "מדרוויוס",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f04",
+   "n": "04",
+   "sec": "ביטוחים ושפות",
+   "t": "ביטוחים וקופות בהסדר",
+   "now": "פרטי, מגדל, איי אי ג'י, מנורה, כלל ביטוח, הראל, הפניקס, איילון, ביטוח ישיר, הכשרה, Bwell, Femi, משרד הביטחון",
+   "new": "פרטי",
+   "why": "לפי התשובה שלך: רק פרטי, בלי הסדרים.",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f05",
+   "n": "05",
+   "sec": "ביטוחים ושפות",
+   "t": "הערות לגבי ביטוח",
+   "now": "ריק",
+   "new": "המרפאה פרטית. ייתכן החזר מביטוח בריאות פרטי על ייעוץ רופא ועל ריפוי בעיסוק ופיזיותרפיה, לפי תנאי הפוליסה. כדאי לבדוק מול חברת הביטוח לפני הפגישה.",
+   "why": "",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f06",
+   "n": "06",
+   "sec": "ביטוחים ושפות",
+   "t": "שפות",
+   "now": "עברית, אנגלית",
+   "new": "עברית, אנגלית, גרמנית, רומנית",
+   "why": "לפי התשובה שלך. אם מישהו בצוות מטפל גם בערבית או ברוסית, כדאי להוסיף.",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f07",
+   "n": "07",
+   "sec": "ניסיון והכשרות",
+   "t": "ניסיון אקדמי",
+   "now": "ריק",
+   "new": "ד״ר מנואל צווקר: מלמד רופאים בבית הספר לרפואה באוניברסיטת תל אביב\nד״ר ענבל פארן: דוקטור לפיזיותרפיה (PhD), אוניברסיטת בן-גוריון. מלמדת פיזיותרפיה באוניברסיטת תל אביב ובאוניברסיטת בן-גוריון\nאביה גיטרמן: חוקרת את השפעת הריפוי בעיסוק אחרי הזרקת בוטולינום טוקסין על תפקוד היד לאחר שבץ, בשיתוף אוניברסיטת תל אביב ושיבא",
+   "why": "כדאי שד״ר פארן תאשר את המוסד של הדוקטורט.",
+   "wait": "",
+   "hint": "כל שורה היא פריט נפרד בטופס",
+   "lock": false
+  },
+  {
+   "k": "f08",
+   "n": "08",
+   "sec": "ניסיון והכשרות",
+   "t": "ניסיון מקצועי",
+   "now": "ריק",
+   "new": "ד״ר מנואל צווקר: מנהל המרכז לשיקום הפרעת תנועה ספסטית והמרפאה האלקטרודיאגנוסטית במרכז השיקום, שיבא תל השומר\nאביה גיטרמן: ניהלה את צוות הריפוי בעיסוק באשפוז יום שיקומי בשיבא, והובילה את צוות הריפוי בעיסוק במרכז לשיקום הפרעת תנועה ספסטית\nד״ר ענבל פארן: כ־15 שנות ניסיון קליני בשיקום נוירולוגי, בהן טיפול אחרי אירוע מוחי, פגיעת ראש ופגיעת חוט שדרה ובמחלת פרקינסון",
+   "why": "",
+   "wait": "",
+   "hint": "כל שורה היא פריט נפרד בטופס",
+   "lock": false
+  },
+  {
+   "k": "f09",
+   "n": "09",
+   "sec": "ניסיון והכשרות",
+   "t": "קורסים",
+   "now": "ריק",
+   "new": "קורס הכשרה לרופאים: טיפול בספסטיות, בהנחיית ד״ר מנואל צווקר\nסדנה מעשית: איתור שרירים וטכניקות הזרקה בהנחיית אולטרסאונד",
+   "why": "שניהם מופיעים בעמוד ההכשרות באתר.",
+   "wait": "",
+   "hint": "כל שורה היא פריט נפרד בטופס",
+   "lock": false
+  },
+  {
+   "k": "f10",
+   "n": "10",
+   "sec": "ניסיון והכשרות",
+   "t": "מאמרים אקדמיים",
+   "now": "ריק",
+   "new": "ד״ר ענבל פארן, עבודת דוקטורט: Age-Related Associations in Gray-Matter Volume and Balance Control Abilities among Healthy Young and Older Adults, 2024",
+   "why": "ייכנס רק אם ד״ר פארן תאשר.",
+   "wait": "ד״ר פארן",
+   "hint": "כל שורה היא פריט נפרד בטופס",
+   "lock": false
+  },
+  {
+   "k": "f11",
+   "n": "11",
+   "sec": "סוגי טיפולים",
+   "t": "טיפול 1: הזרקה",
+   "now": "הזרקת בוטוליניום טוקסין\nהקלה משמעותית בנוקשות השרירים\nהפחתת כאבים\nשיפור טווחי התנועה",
+   "new": "הזרקת בוטולינום טוקסין (בוטוקס) לספסטיות\nהזרקה בהנחיית אולטרסאונד\nגירוי חשמלי לאיתור השריר, לפי הצורך\nספסטיות ביד: יד קפוצה ומרפק כפוף\nספסטיות ברגליים: קרסול ובהונות\nתוכנית שיקום אחרי ההזרקה",
+   "why": "תוקנה שגיאת כתיב, ותתי־הטיפולים מתארים מה עושים ולא מבטיחים תוצאה.",
+   "wait": "ד״ר צווקר",
+   "hint": "השורה הראשונה היא שם הטיפול, וכל שורה אחריה היא תת־טיפול",
+   "lock": false
+  },
+  {
+   "k": "f12",
+   "n": "12",
+   "sec": "סוגי טיפולים",
+   "t": "טיפול 2: ריפוי בעיסוק",
+   "now": "ריפוי בעיסוק ו/או פיזיותרפיה\nהארכה ושמירה על טווחי תנועה\nחיזוק\nאימון חוזרני ומכוון מטרה\nגירוי חשמלי ואמצעים נלווים\nסד סטטי או דינמי\nהדרכת בני משפחה ותרגול ביתי",
+   "new": "ריפוי בעיסוק אחרי אירוע מוחי ופגיעה נוירולוגית\nתרגול פעולות יום־יום: אכילה, לבוש ורחצה\nשיקום יד ספסטית: אחיזה ושחרור\nאימון חוזרני ומכוון מטרה\nהתאמת סביבת הבית\nהדרכת בני משפחה ותרגול ביתי",
+   "why": "היום ריפוי בעיסוק ופיזיותרפיה כתובים כטיפול אחד. ההצעה מפרידה ביניהם, כי מחפשים כל אחד לחוד.",
+   "wait": "ד״ר צווקר",
+   "hint": "השורה הראשונה היא שם הטיפול, וכל שורה אחריה היא תת־טיפול",
+   "lock": false
+  },
+  {
+   "k": "f13",
+   "n": "13",
+   "sec": "סוגי טיפולים",
+   "t": "טיפול 3: פיזיותרפיה",
+   "now": "כלול היום בטיפול הקודם, יחד עם ריפוי בעיסוק",
+   "new": "פיזיותרפיה נוירולוגית\nהליכה, עמידה ושיווי משקל\nהארכה ושמירה על טווחי תנועה\nחיזוק שרירים\nגירוי חשמלי תפקודי, כתוספת לתרגול",
+   "why": "",
+   "wait": "ד״ר צווקר",
+   "hint": "השורה הראשונה היא שם הטיפול, וכל שורה אחריה היא תת־טיפול",
+   "lock": false
+  },
+  {
+   "k": "f14",
+   "n": "14",
+   "sec": "סוגי טיפולים",
+   "t": "טיפול 4: סדים ואביזרים",
+   "now": "התאמת סדים ואביזרי עזר\nסד סטטי\nסד דינמי\nסד בהתאמה אישית\nאביזרי אכילה\nאביזרי לבוש\nאביזרי רחצה והיגיינה",
+   "new": "התאמת סדים ואביזרי עזר\nסד ליד: סטטי או דינמי\nסד בהתאמה אישית\nאביזרי אכילה, לבוש ורחצה\nבדיקה והתאמה מחדש של הסד",
+   "why": "",
+   "wait": "ד״ר צווקר",
+   "hint": "השורה הראשונה היא שם הטיפול, וכל שורה אחריה היא תת־טיפול",
+   "lock": false
+  },
+  {
+   "k": "f15",
+   "n": "15",
+   "sec": "סוגי טיפולים",
+   "t": "טיפול 5: הערכה",
+   "now": "לא מופיע",
+   "new": "הערכה רב-צוותית לספסטיות\nבדיקה משותפת של רופא שיקום, מרפאה בעיסוק ופיזיותרפיסט\nמפגש של שעה לפחות, ללא צורך בהפניה\nתוכנית טיפול אישית\nהערכה מסכמת בסוף הטיפול",
+   "why": "",
+   "wait": "ד״ר צווקר",
+   "hint": "השורה הראשונה היא שם הטיפול, וכל שורה אחריה היא תת־טיפול",
+   "lock": false
+  },
+  {
+   "k": "f16",
+   "n": "16",
+   "sec": "סוגי טיפולים",
+   "t": "טיפול 6: משאבת בקלופן",
+   "now": "לא מופיע",
+   "new": "מעקב וניהול משאבת בקלופן\nמעקב וניהול של משאבה תוך־שדרתית (אינטרה-תקאלית)",
+   "why": "ד״ר צווקר צריך לאשר שמציעים את זה היום.",
+   "wait": "ד״ר צווקר",
+   "hint": "השורה הראשונה היא שם הטיפול, וכל שורה אחריה היא תת־טיפול",
+   "lock": false
+  },
+  {
+   "k": "f17",
+   "n": "17",
+   "sec": "מחלות",
+   "t": "מחלות ומצבים",
+   "now": "ריק",
+   "new": "ספסטיות אחרי אירוע מוחי (שבץ)\nספסטיות אחרי פגיעת ראש\nספסטיות אחרי פגיעה בחוט השדרה\nספסטיות בטרשת נפוצה\nספסטיות אצל מבוגרים עם שיתוק מוחין\nספסטיות ביד: יד קפוצה ומרפק כפוף\nספסטיות ברגליים וקושי בהליכה\nקונטרקטורה: התקצרות קבועה של השריר",
+   "why": "שאלה לד״ר צווקר: להוסיף ״שיקום במחלת פרקינסון״?",
+   "wait": "ד״ר צווקר",
+   "hint": "כל שורה היא פריט נפרד בטופס",
+   "lock": false
+  },
+  {
+   "k": "f18",
+   "n": "18",
+   "sec": "צוות ותחומים",
+   "t": "צוות: ד״ר מנואל צווקר",
+   "now": "ד״ר מנואל צווקר - מנהל רפואי, מומחה בשיקום ורפואה פיזיקלית",
+   "new": "ד״ר מנואל צווקר, מנהל רפואי, רופא שיקום מומחה בשיקום ורפואה פיזיקלית",
+   "why": "נוסף ״רופא שיקום״, כי זה הביטוי שמחפשים.",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f19",
+   "n": "19",
+   "sec": "צוות ותחומים",
+   "t": "צוות: ד״ר ענבל פארן",
+   "now": "ד״ר ענבל פארן - מנהלת תחום פיזיותרפיה, בעלת תואר ד״ר בפיזיותרפיה",
+   "new": "ד״ר ענבל פארן, מנהלת תחום פיזיותרפיה, פיזיותרפיסטית (PhD) בתחום השיקום הנוירולוגי",
+   "why": "",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f20",
+   "n": "20",
+   "sec": "צוות ותחומים",
+   "t": "תחום ראשי",
+   "now": "טיפול בהפרעת תנועה ספסטית",
+   "new": "טיפול בספסטיות (הפרעת תנועה ספסטית)",
+   "why": "השורה הראשונה במידע הכללי בפרופיל.",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f21",
+   "n": "21",
+   "sec": "צוות ותחומים",
+   "t": "תחומים נוספים",
+   "now": "ריק",
+   "new": "שיקום נוירולוגי, שיקום אחרי אירוע מוחי, ריפוי בעיסוק, פיזיותרפיה, התאמת סדים",
+   "why": "",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f22",
+   "n": "22",
+   "sec": "מרפאות",
+   "t": "בני ברק: הערות",
+   "now": "ריק",
+   "new": "הערכה רב-צוותית והזרקות. אין צורך בהפניה, כדאי להביא תיעוד רפואי",
+   "why": "אם יש קומה או הנחיות הגעה, כדאי להוסיף כאן.",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f23",
+   "n": "23",
+   "sec": "מרפאות",
+   "t": "בני ברק: שעות עבודה",
+   "now": "ריק",
+   "new": "ימים א׳ עד ה׳, 09:00 עד 19:00",
+   "why": "בדף של תשובות הבוט בווטסאפ מופיע גם יום שישי, 09:00 עד 12:00. אם פועלים בשישי, הוסיפו אותו כאן.",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f24",
+   "n": "24",
+   "sec": "מרפאות",
+   "t": "תל אביב: שם המרפאה",
+   "now": "ריק",
+   "new": "IMSC במרכז הספורט של אוניברסיטת תל אביב",
+   "why": "",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f25",
+   "n": "25",
+   "sec": "מרפאות",
+   "t": "תל אביב: הערות",
+   "now": "ריק",
+   "new": "טיפולי ריפוי בעיסוק ופיזיותרפיה",
+   "why": "",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f26",
+   "n": "26",
+   "sec": "מרפאות",
+   "t": "תל אביב: שעות עבודה",
+   "now": "ריק",
+   "new": "ימים א׳ עד ה׳, 09:00 עד 19:00",
+   "why": "לפי התשובה שלך: כמו בבני ברק.",
+   "wait": "",
+   "hint": "",
+   "lock": false
+  },
+  {
+   "k": "f27",
+   "n": "27",
+   "sec": "מאמרים",
+   "t": "מה זה ספסטיות? סימנים, סיבות ומתי לטפל",
+   "now": "היד נסגרת לאגרוף בכל פעם שקמים מהכיסא, או שהרגל מתיישרת ונתקעת בדיוק כשמנסים להכניס אותה למכנסיים. משפחות מתארות את זה במילים שונות, ורק אחר כך שומעות מהרופא את המילה ספסטיות.",
+   "new": "איך מבדילים בין ספסטיות לחולשה ולקונטרקטורה, ממה היא נגרמת ומתי כדאי להיבדק.",
+   "why": "",
+   "wait": "",
+   "hint": "כאן עורכים את התיאור. הכותרת נשארת כמו באתר",
+   "lock": false
+  },
+  {
+   "k": "f28",
+   "n": "28",
+   "sec": "מאמרים",
+   "t": "איך עובד בוטולינום טוקסין (בוטוקס) לספסטיות?",
+   "now": "במאמר הזה תמצאו הסבר פשוט על הזרקת בוטולינום טוקסין לטיפול בספסטיות: מה החומר עושה בתוך השריר, מה הוא לא עושה ולמה מזריקים אותו דווקא לשריר מסוים ולא לאחר.",
+   "new": "הזרקת בוטוקס לספסטיות: מה היא עושה לשריר, למה ההשפעה זמנית ומתי היא מתאימה.",
+   "why": "",
+   "wait": "",
+   "hint": "כאן עורכים את התיאור. הכותרת נשארת כמו באתר",
+   "lock": false
+  },
+  {
+   "k": "f29",
+   "n": "29",
+   "sec": "מאמרים",
+   "t": "10 שאלות לשאול לפני טיפול בספסטיות",
+   "now": "רוב האנשים מגיעים לפגישה הראשונה על ספסטיות עם הרבה שאלות, ויוצאים ממנה עם חצי מהתשובות.",
+   "new": "דף הכנה לפגישה הראשונה: מה לשאול על המטרות, על ההזרקה ועל המימון, ומה להביא.",
+   "why": "",
+   "wait": "",
+   "hint": "כאן עורכים את התיאור. הכותרת נשארת כמו באתר",
+   "lock": false
+  },
+  {
+   "k": "f30",
+   "n": "30",
+   "sec": "מאמרים",
+   "t": "ספסטיות ביד: יד קפוצה, מרפק כפוף ומה אפשר לעשות",
+   "now": "המאמר לא מופיע בפרופיל",
+   "new": "למה כף היד נשארת סגורה, איך זה מפריע ביום־יום ומה יכול לעזור.",
+   "why": "",
+   "wait": "",
+   "hint": "כאן עורכים את התיאור. הכותרת נשארת כמו באתר",
+   "lock": false
+  },
+  {
+   "k": "f31",
+   "n": "31",
+   "sec": "מאמרים",
+   "t": "ספסטיות ברגליים: קרסול, הליכה ומה עוזר",
+   "now": "המאמר לא מופיע בפרופיל",
+   "new": "למה הבהונות נתקעות ברצפה, איך ההליכה משתנה, ומה עושים עם נעל, סד ותרגול.",
+   "why": "",
+   "wait": "",
+   "hint": "כאן עורכים את התיאור. הכותרת נשארת כמו באתר",
+   "lock": false
+  },
+  {
+   "k": "f32",
+   "n": "32",
+   "sec": "מאמרים",
+   "t": "10 טיפים לבני משפחה של אדם עם פגיעה נוירולוגית",
+   "now": "המאמר לא מופיע בפרופיל",
+   "new": "עצות של מרפאה בעיסוק למי שמלווה בן משפחה אחרי שבץ, ואיך לא להישחק בדרך.",
+   "why": "",
+   "wait": "",
+   "hint": "כאן עורכים את התיאור. הכותרת נשארת כמו באתר",
+   "lock": false
+  },
+  {
+   "k": "f33",
+   "n": "33",
+   "sec": "וידאו",
+   "t": "סרטון 1: יד ספסטית",
+   "now": "הסרטון לא מופיע בפרופיל",
+   "new": "מהי יד ספסטית והאם אפשר לשפר את התפקוד שלה?\nסרטון קצר על יד ספסטית ועל התפקוד שלה ביום־יום.",
+   "why": "התיאור כתוב לפי הכותרת, בלי צפייה בסרטון, אז כדאי לבדוק אותו.",
+   "wait": "",
+   "hint": "השורה הראשונה היא כותרת הסרטון, והשנייה היא התיאור",
+   "lock": false
+  },
+  {
+   "k": "f34",
+   "n": "34",
+   "sec": "וידאו",
+   "t": "סרטון 2: בחירת השריר להזרקה",
+   "now": "הסרטון לא מופיע בפרופיל",
+   "new": "איך בוחרים לאיזה שריר בדיוק להזריק בוטוקס?\nאיך בוחרים את השריר להזרקה כשמטפלים בספסטיות.",
+   "why": "התיאור כתוב לפי הכותרת, בלי צפייה בסרטון, אז כדאי לבדוק אותו.",
+   "wait": "",
+   "hint": "השורה הראשונה היא כותרת הסרטון, והשנייה היא התיאור",
+   "lock": false
+  },
+  {
+   "k": "f35",
+   "n": "35",
+   "sec": "וידאו",
+   "t": "סרטון 3: ריפוי בעיסוק ופיזיותרפיה",
+   "now": "הסרטון לא מופיע בפרופיל",
+   "new": "מה ההבדל בין ריפוי בעיסוק לפיזיותרפיה?\nמה עושה כל אחד מהמקצועות בשיקום נוירולוגי.",
+   "why": "התיאור כתוב לפי הכותרת, בלי צפייה בסרטון, אז כדאי לבדוק אותו.",
+   "wait": "",
+   "hint": "השורה הראשונה היא כותרת הסרטון, והשנייה היא התיאור",
+   "lock": false
+  }
+ ],
+ "rest": [
+  [
+   "נשארים כמו היום",
+   "שפת הטופס, תמונת הלוגו, שם המרכז, הטלפון הראשי, אזור הזמן, ייעוץ וירטואלי (לא), מטפל בילדים (לא), הצוות: אביה גיטרמן, האתר, פייסבוק, יוטיוב, אינסטגרם, טיקטוק, ואטסאפ, קטלוג המוצרים, הכתובות וקישורי הניווט של שתי המרפאות."
+  ],
+  [
+   "נשארים ריקים",
+   "בתי חולים, איגודים, פרסים, מרכזים לניתוחים, סוגי ניתוחים, הרשימה הכללית של סוגי הטיפולים, תפקיד, פינטרסט, לינקדאין, קישור לזימון אינטרנטי, שם המרפאה בבני ברק והמיקוד בשתי המרפאות."
+  ]
+ ]
+};
+(function(){
+  const C=CONFIG, $=id=>document.getElementById(id);
+  const mk=(t,c,x)=>{ const e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; };
+  let state={edits:{},notes:{}};
+  try{ const j=JSON.parse(localStorage.getItem(C.ls)||'null'); if(j&&j.edits&&j.notes) state=j; }catch(e){}
+  const store=()=>{ try{ localStorage.setItem(C.ls,JSON.stringify(state)); return true; }catch(e){ return false; } };
+  const grow=t=>{ t.style.height='auto'; t.style.height=(t.scrollHeight+4)+'px'; };
+  const timers={}, news={}, notes={}, ui={};
+  C.secs.forEach((s,i)=>{ const a=mk('a','',s); a.href='#sec-'+i; $('nav').appendChild(a); });
+  let last='';
+  C.items.forEach(it=>{
+    if(it.sec!==last){ last=it.sec; const h=mk('h2','sec',it.sec); h.id='sec-'+C.secs.indexOf(it.sec); $('items').appendChild(h); }
+    const el=mk('article','item'); el.id='i-'+it.k;
+    const m=mk('div','meta'); m.append(mk('span','num',it.n), mk('h3','',it.t));
+    if(it.wait) m.append(mk('span','tag','מחכה לאישור: '+it.wait));
+    const done=mk('span','done','שונה'); done.hidden=true; m.append(done); el.append(m);
+    if(it.why) el.append(mk('p','why',it.why));
+    const cols=mk('div','cols'), c1=mk('div'), c2=mk('div');
+    c1.append(mk('div','label','היום בפרופיל'), mk('div','now',it.now)); cols.append(c1,c2); el.append(cols);
+    const st=mk('div','status'); st.setAttribute('aria-live','polite');
+    const reset=mk('button','reset','החזרה לנוסח המוצע'); reset.type='button'; reset.hidden=true;
+    if(it.lock){ c2.append(mk('div','label','הנוסח החדש'), mk('div','now','מחכה להסכמה, לכן אין כאן מה לערוך.')); }
+    else{
+      const l=mk('label','','הנוסח החדש, לעריכה'); const t=mk('textarea','new'); t.id='n-'+it.k; l.htmlFor=t.id;
+      t.value=(it.k in state.edits)?state.edits[it.k]:it.new; c2.append(l);
+      if(it.hint){ const h=mk('p','hint2',it.hint); h.id='h-'+it.k; t.setAttribute('aria-describedby',h.id); c2.append(h); }
+      c2.append(t); news[it.k]=t;
+      t.addEventListener('input',()=>{ grow(t); touch(it.k); });
+      reset.addEventListener('click',()=>{ t.value=it.new; grow(t); touch(it.k); t.focus(); });
+    }
+    const f=mk('div','foot'); f.append(st,reset); c2.append(f);
+    const nb=mk('div','note'), nl=mk('label','','הערה (לא חובה)'), nt=mk('textarea'); nt.rows=1; nt.id='a-'+it.k; nl.htmlFor=nt.id; nt.value=state.notes[it.k]||'';
+    nb.append(nl,nt); el.append(nb); notes[it.k]=nt;
+    nt.addEventListener('input',()=>{ grow(nt); touch(it.k); });
+    ui[it.k]={el,done,reset,st}; $('items').appendChild(el);
+  });
+  C.rest.forEach(r=>{ $('rest').append(mk('h3','',r[0]), mk('p','',r[1])); });
+  notes.general=$('a-general'); notes.general.value=state.notes.general||''; ui.general={st:$('st-general')};
+  notes.general.addEventListener('input',()=>{ grow(notes.general); touch('general'); });
+  const byK={}; C.items.forEach(i=>byK[i.k]=i);
+  const changed=k=>news[k]&&news[k].value.trim()!==byK[k].new.trim();
+  function paint(k){ const u=ui[k]; if(!u.el) return; const c=!!changed(k), n=!!notes[k].value.trim(); u.el.classList.toggle('edited',c||n); u.done.hidden=!(c||n); u.done.textContent=c?'שונה':'יש הערה'; u.reset.hidden=!c; }
+  function progress(){ const e=C.items.filter(i=>changed(i.k)).length, n=Object.keys(notes).filter(k=>notes[k].value.trim()).length, t=C.items.filter(i=>changed(i.k)||notes[i.k].value.trim()).length;
+    $('progress').textContent=e+' נוסחים שונו, '+n+' הערות'; $('barfill').style.width=(t/C.items.length*100)+'%'; }
+  function keep(k){ if(news[k]){ if(changed(k)) state.edits[k]=news[k].value; else delete state.edits[k]; }
+    if(notes[k].value.trim()) state.notes[k]=notes[k].value; else delete state.notes[k]; return store(); }
+  function touch(k){ paint(k); progress(); const s=ui[k].st; clearTimeout(timers[k]);
+    timers[k]=setTimeout(()=>{ const ok=keep(k); s.textContent=ok?'נשמר במכשיר הזה':'לא נשמר במכשיר. לחצו "שמור" לפני שסוגרים את הדף'; s.className='status '+(ok?'ok':'warn'); },500); }
+  C.items.forEach(i=>paint(i.k)); progress();
+  const all=()=>document.querySelectorAll('textarea').forEach(grow); all(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all); addEventListener('resize',all);
+  try{ $('who').value=localStorage.getItem(C.ls+'-who')||''; }catch(e){}
+  $('who').addEventListener('input',()=>{ try{ localStorage.setItem(C.ls+'-who',$('who').value); }catch(e){} });
+  const safe=v=>/^[=+\-@]/.test(v)?'\u200f'+v:v;
+  function collect(){ const out=[]; let e=0,n=0;
+    C.items.forEach(i=>{ const name=C.itemWord+' '+i.n+' · '+i.t;
+      if(changed(i.k)){ e++; out.push({item:name+' · נוסח חדש',note:safe(news[i.k].value.trim())||'(ריק: להשאיר את השדה ריק)'}); }
+      const v=notes[i.k].value.trim(); if(v){ n++; out.push({item:name+' · הערה',note:safe(v)}); } });
+    const g=notes.general.value.trim(); if(g){ n++; out.push({item:'הערה כללית',note:safe(g)}); }
+    out.push({item:'סיכום השמירה',note:e+' נוסחים שונו, '+n+' הערות. כל השאר לפי ההצעה.'}); return out; }
+  const compile=rows=>C.sendTitle+'\n'+rows.map(x=>'\n• '+x.item+':\n'+x.note).join('\n');
+  function show(ok,msg,rows){ const r=$('result'); r.textContent=''; const d=mk('div','sent',msg); if(!ok){ d.style.background='var(--warn-soft)'; d.style.color='var(--warn)'; } r.append(d);
+    if(!ok){ const t=mk('textarea'); t.id='fallbacktext'; t.readOnly=true; t.value=compile(rows); t.setAttribute('aria-label','הטקסט להעתקה'); t.style.marginTop='10px'; r.append(t); } }
+  $('sendbtn').addEventListener('click',async()=>{
+    const b=$('sendbtn'); b.disabled=true; b.textContent='שומר...'; Object.keys(notes).forEach(keep);
+    const who=$('who').value.trim(), rows=collect(); let ok=false;
+    try{ const r=await fetch(C.inbox,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({project:C.project,round:C.doc,name:who||'ללא שם',notes:rows})});
+      const j=await r.json(); ok=j.ok===true&&j.rows===rows.length; }catch(e){}
+    b.disabled=false; b.textContent='שמור שוב';
+    if(ok) show(true,'נשמר'+(who?', תודה '+who:'')+'. כתבו לי בשיחה "סיימתי". אפשר גם להמשיך לערוך ולשמור שוב, והשמירה האחרונה קובעת.');
+    else show(false,'לא הצלחתי לוודא שהשינויים נשמרו. העתיקו את הטקסט והדביקו אותו בשיחה:',rows);
+  });
+})();
+</script>
+</body></html>
