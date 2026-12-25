@@ -88,7 +88,7 @@ button.primary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .note{margin-top:12px}
 .note label{display:block;font-size:.95rem;font-weight:800;margin-bottom:6px}
 .note textarea{min-height:48px;overflow:hidden}
-.foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-height:40px;margin-top:4px}
+.foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-height:24px;margin-top:4px}
 .reset{font:inherit;font-weight:700;font-size:.92rem;color:var(--hi);background:transparent;border:1px solid var(--hi);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
 .reset[hidden]{display:none}
 .reset:focus-visible{outline:2px solid var(--ink)}
@@ -614,7 +614,7 @@ const CONFIG = {
   const changed=k=>news[k]&&news[k].value.trim()!==byK[k].new.trim();
   function paint(k){ const u=ui[k]; if(!u.el) return; const c=!!changed(k), n=!!notes[k].value.trim(); u.el.classList.toggle('edited',c||n); u.done.hidden=!(c||n); u.done.textContent=c?'שונה':'יש הערה'; u.reset.hidden=!c; }
   function progress(){ const e=C.items.filter(i=>changed(i.k)).length, n=Object.keys(notes).filter(k=>notes[k].value.trim()).length, t=C.items.filter(i=>changed(i.k)||notes[i.k].value.trim()).length;
-    $('progress').textContent=e+' נוסחים שונו, '+n+' הערות'; $('barfill').style.width=(t/C.items.length*100)+'%'; }
+    $('progress').textContent='נוסחים ששונו: '+e+' · הערות: '+n; $('barfill').style.width=(t/C.items.length*100)+'%'; }
   function keep(k){ if(news[k]){ if(changed(k)) state.edits[k]=news[k].value; else delete state.edits[k]; }
     if(notes[k].value.trim()) state.notes[k]=notes[k].value; else delete state.notes[k]; return store(); }
   function touch(k){ paint(k); progress(); const s=ui[k].st; clearTimeout(timers[k]);
@@ -629,7 +629,7 @@ const CONFIG = {
       if(changed(i.k)){ e++; out.push({item:name+' · נוסח חדש',note:safe(news[i.k].value.trim())||'(ריק: להשאיר את השדה ריק)'}); }
       const v=notes[i.k].value.trim(); if(v){ n++; out.push({item:name+' · הערה',note:safe(v)}); } });
     const g=notes.general.value.trim(); if(g){ n++; out.push({item:'הערה כללית',note:safe(g)}); }
-    out.push({item:'סיכום השמירה',note:e+' נוסחים שונו, '+n+' הערות. כל השאר לפי ההצעה.'}); return out; }
+    out.push({item:'סיכום השמירה',note:'נוסחים ששונו: '+e+', הערות: '+n+'. כל השאר לפי ההצעה.'}); return out; }
   const compile=rows=>C.sendTitle+'\n'+rows.map(x=>'\n• '+x.item+':\n'+x.note).join('\n');
   function show(ok,msg,rows){ const r=$('result'); r.textContent=''; const d=mk('div','sent',msg); if(!ok){ d.style.background='var(--warn-soft)'; d.style.color='var(--warn)'; } r.append(d);
     if(!ok){ const t=mk('textarea'); t.id='fallbacktext'; t.readOnly=true; t.value=compile(rows); t.setAttribute('aria-label','הטקסט להעתקה'); t.style.marginTop='10px'; r.append(t); } }
